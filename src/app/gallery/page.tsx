@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: "Gallery",
   description: "Gallery of Ahir Sarkar's work and experiences.",
   alternates: { canonical: "/gallery" },
+  // Keep this placeholder out of search until gallery entries are published.
+  robots: { index: false, follow: true },
 };
 
 export default function GalleryPage() {
