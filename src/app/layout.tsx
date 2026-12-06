@@ -4,20 +4,15 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import Link from "next/link";
 import "./globals.css";
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
-});
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-mono",
+const skyBody = localFont({
+  src: "../../public/fonts/CabinetGrotesk-Medium.ttf",
+  variable: "--sky-body-font",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -50,26 +45,25 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased relative",
-          geist.variable,
-          geistMono.variable
+          "min-h-screen sky-body antialiased relative",
+          skyBody.variable
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="light">
           <TooltipProvider delayDuration={0}>
-            <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
-              <FlickeringGrid
-                className="h-full w-full"
-                squareSize={2}
-                gridGap={2}
-                style={{
-                  maskImage: "linear-gradient(to bottom, black, transparent)",
-                  WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-                }}
-              />
-            </div>
-            <div className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
-              {children}
+            <a href="#sky-content" className="sky-skip">Skip to content</a>
+            <div className="sky-frame">
+              <header className="sky-nav">
+                <Link href="/" className="sky-brand" aria-label="Ahir Sarkar home"><span aria-hidden="true">✦</span> AS</Link>
+                <nav aria-label="Portfolio">
+                  <Link href="/#about">About</Link>
+                  <Link href="/#work">Experience</Link>
+                  <Link href="/#projects">Projects</Link>
+                  <Link href="/resume">Resume</Link>
+                </nav>
+                <Link href="/#contact" className="sky-nav-contact">Contact</Link>
+              </header>
+              <div id="sky-content" tabIndex={-1}>{children}</div>
             </div>
             <Navbar />
           </TooltipProvider>

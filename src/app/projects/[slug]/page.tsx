@@ -56,7 +56,7 @@ export default async function ProjectPage({
   })?.href;
 
   return (
-    <main className="min-h-dvh flex flex-col gap-10">
+    <main className="sky-inner sky-project-page min-h-dvh flex flex-col gap-10">
       <article className="flex flex-col gap-8">
         <div className="flex flex-col gap-3">
           <Link href="/#projects" className="text-sm text-muted-foreground underline underline-offset-4">
@@ -65,6 +65,16 @@ export default async function ProjectPage({
           <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl">{project.label}</h1>
           <p className="text-muted-foreground">{project.dates}</p>
         </div>
+
+        <Image
+          className="sky-case-art"
+          src={`/sky/${slug}.webp`}
+          alt={`Editorial illustration for ${project.label}`}
+          width={744}
+          height={560}
+          sizes="(max-width: 720px) 100vw, 920px"
+          priority
+        />
 
         {project.image && (
           <Image

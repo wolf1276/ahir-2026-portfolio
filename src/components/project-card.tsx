@@ -36,6 +36,7 @@ interface Props {
   tags: readonly string[];
   link?: string;
   image?: string;
+  imageAlt?: string;
   video?: string;
   links?: readonly {
     icon: React.ReactNode;
@@ -53,6 +54,7 @@ export function ProjectCard({
   tags,
   link,
   image,
+  imageAlt,
   video,
   links,
   className,
@@ -77,7 +79,7 @@ export function ProjectCard({
               className="w-full h-48 object-cover"
             />
           ) : image ? (
-            <ProjectImage src={image} alt={`Screenshot of ${title}`} />
+            <ProjectImage src={image} alt={imageAlt ?? `Screenshot of ${title}`} />
           ) : (
             <div className="w-full h-48 bg-muted" />
           )}
@@ -87,7 +89,7 @@ export function ProjectCard({
               {video ? (
                 <video src={video} autoPlay loop muted playsInline className="w-full h-48 object-cover" />
               ) : image ? (
-                <ProjectImage src={image} alt={`Screenshot of ${title}`} />
+                <ProjectImage src={image} alt={imageAlt ?? `Screenshot of ${title}`} />
               ) : (
                 <div className="w-full h-48 bg-muted" />
               )}

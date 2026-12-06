@@ -40,6 +40,7 @@ export default function GitHubActivitySection() {
           <div className="w-full overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-muted scrollbar-track-transparent">
             <div className="min-w-[680px] w-full flex justify-center py-2">
               <Image
+                unoptimized
                 src="https://ghchart.rshah.org/40c463/wolf1276"
                 alt="wolf1276's GitHub contribution graph"
                 width={900}
