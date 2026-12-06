@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 395">
+  <defs>
+    <linearGradient id="city" x2="0" y2="1"><stop stop-color="#76b9dc" stop-opacity=".3"/><stop offset="1" stop-color="#397da8" stop-opacity=".5"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#6ea9c8" stop-opacity=".33"/><stop offset="1" stop-color="#6ea9c8" stop-opacity="0"/></linearGradient>
+    <pattern id="windows" width="15" height="12" patternUnits="userSpaceOnUse"><path d="M3 1h8v5H3z" fill="#2980ac" opacity=".17"/></pattern>
+    <path id="bank" d="M0 25l40 18v56l82 17V88l42 14v140h16v-91l53 15v92h14v-59l67 13v52h24v-30h26v40h16v-20h25v25h25v-35h14v40h11v-23h22v30h22v-21h14v22h18v-7h68l52 9H0z"/>
+    <path id="mast" d="M0 85V-11m-38 22 38-18 53 18m-69 0h82M-3 85l3-9 4 9m26-70v31" stroke="#2877a2" stroke-width="2" fill="none"/>
+  </defs>
+  <path d="M0 299c240 15 440 1 670 5 215-4 490 17 670-2v93H0z" fill="url(#water)"/>
+  <use href="#bank" fill="url(#city)"/>
+  <use href="#bank" fill="url(#windows)"/>
+  <g transform="translate(1340 0) scale(-1 1)">
+    <use href="#bank" fill="url(#city)"/>
+    <use href="#bank" fill="url(#windows)"/>
+  </g>
+  <use href="#mast" transform="translate(303 205)" opacity=".46"/>
+  <use href="#mast" transform="translate(1015 222) scale(.83)" opacity=".46"/>
+  <g stroke="#478eb3" fill="none" opacity=".32">
+    <path d="M0 300h1340M127 327l130-5m-211 19 185-1m833-12 224 8m-374-16 63 3m-697 25 118-2m115-36h66m285 38 159 1M0 365l121-3m920 7 130 3"/>
+    <path d="M555 303h230m-216-2 27-28 9 30m-9-30 49 30 25-30 25 30 49-30-9 30m9-30 27 28" />
+  </g>
+</svg>

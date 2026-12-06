@@ -1,26 +1,20 @@
 /* eslint-disable @next/next/no-img-element */
 import BlurFade from "@/components/magicui/blur-fade";
-import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import Markdown from "react-markdown";
-import ContactSection from "@/components/section/contact-section";
-import GallerySection from "@/components/section/gallery-section";
-import HackathonsSection from "@/components/section/hackathons-section";
 import ProjectsSection from "@/components/section/projects-section";
 import WorkSection from "@/components/section/work-section";
 import GitHubActivitySection from "@/components/section/github-activity-section";
-import LeetCodeStatsSection from "@/components/section/leetcode-stats-section";
-import { ArrowUpRight } from "lucide-react";
-import QuoteSection from "@/components/section/quote-section";
+import { ArrowUpRight, Mail } from "lucide-react";
 import type { Metadata } from "next";
 
 const SITE_URL = "https://www.ahirrr.in/";
-const HOME_TITLE = "Ahir Sarkar | Web3 Developer & CAD Designer";
+const HOME_TITLE = "Ahir Sarkar | Backend & Blockchain Developer";
 const HOME_DESCRIPTION =
-  "Ahir Sarkar is a Web3 developer and CAD designer from Kolkata, building blockchain products, open-source projects, and engineering solutions.";
+  "Ahir Sarkar is a developer in Kolkata building backend systems and blockchain applications with Rust and TypeScript.";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -37,7 +31,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Ahir Sarkar | Web3 Developer and CAD Designer",
+        alt: "Ahir Sarkar | Backend and Blockchain Developer",
       },
     ],
   },
@@ -74,7 +68,7 @@ const homeStructuredData = {
         alternateName: "Ahir",
         url: SITE_URL,
         description: HOME_DESCRIPTION,
-        jobTitle: "Web3 Developer and CAD Designer",
+        jobTitle: "Backend and Blockchain Developer",
         image: new URL(DATA.avatarUrl, SITE_URL).href,
         sameAs: [
           "https://github.com/wolf1276",
@@ -91,44 +85,27 @@ const BLUR_FADE_DELAY = 0.04;
 
 export default function Page() {
   return (
-    <main className="min-h-dvh flex flex-col gap-14 relative">
+    <main className="sky-profile">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
-            <div className="gap-2 flex flex-col order-2 md:order-1">
-              <h1>
-                <BlurFadeText
-                  delay={BLUR_FADE_DELAY}
-                  className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
-                  yOffset={8}
-                  text="Ahir Sarkar — Web3 Developer and CAD Designer"
-                />
-              </h1>
-              <BlurFadeText
-                className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text="CAD Designer × Web3 Builder"
-              />
-              <BlurFadeText
-                className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text="I enjoy building products that combine thoughtful design with decentralized technologies. From hackathons to open-source projects, I'm always learning, building, and occasionally yapping on X."
-              />
-            </div>
-            <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
-              <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
-            </BlurFade>
+      <section id="hero" className="sky-hero" aria-labelledby="profile-name">
+        <div className="sky-hero-copy">
+          <h1 id="profile-name">Ahir Sarkar — Backend &amp; Blockchain Developer</h1>
+          <p className="sky-role">Software developer &amp; Computer Science undergraduate</p>
+          <p className="sky-intro">I build backend tools and blockchain applications in Rust and TypeScript. My projects cover milestone escrow, privacy-preserving order matching, and policy-controlled wallets.</p>
+          <div className="sky-actions">
+            <a href="#projects">Explore my work <ArrowUpRight size={16} aria-hidden /></a>
+            <a href="#contact">Get in touch <ArrowUpRight size={16} aria-hidden /></a>
           </div>
         </div>
+        <Avatar className="sky-portrait">
+          <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
+          <AvatarFallback>{DATA.initials}</AvatarFallback>
+        </Avatar>
       </section>
       <section id="about">
         <div className="flex min-h-0 flex-col gap-y-4">
@@ -144,7 +121,7 @@ export default function Page() {
                   ),
                 }}
               >
-                {DATA.summary}
+                {"I'm Ahir, a Computer Science student at _IEM Kolkata_. I started with CAD and now build backend systems and blockchain applications. I’m most interested in escrow, settlement, and developer tooling. I also support builders as a Stellar and Midnight ambassador."}
               </Markdown>
             </div>
 <BlurFade delay={BLUR_FADE_DELAY * 4.5} className="mt-4">
@@ -226,7 +203,7 @@ export default function Page() {
             <h2 className="text-xl font-bold">Skills</h2>
           </BlurFade>
           <div className="flex flex-col gap-y-6">
-            {Object.entries(DATA.skills).map(([category, skills], categoryIndex) => (
+            {Object.entries(DATA.skills).map(([category, skills]) => (
               <div key={category} className="flex flex-col gap-y-2">
                 <BlurFade delay={BLUR_FADE_DELAY * 9.5}>
                   <h3 className="text-sm font-semibold text-muted-foreground">{category}</h3>
@@ -252,41 +229,43 @@ export default function Page() {
       <BlurFade delay={BLUR_FADE_DELAY * 11}>
         <ProjectsSection />
       </BlurFade>
-      <section id="github-activity">
-        <BlurFade delay={BLUR_FADE_DELAY * 12}>
-          <GitHubActivitySection />
-        </BlurFade>
+      <GitHubActivitySection />
+      <section id="leadership" className="sky-list">
+        <h2>Leadership &amp; Extracurricular</h2>
+        {DATA.work.filter(role => role.company !== "Freelance").map(role => (
+          <div className="sky-list-entry" key={role.company}>
+            <div><h3>{role.title}</h3><span>{role.end}</span></div>
+            <p>{role.company}</p>
+            <p>{{
+              "Stellar Development Foundation": "Run technical sessions and help developers get started on Stellar.",
+              "Midnight": "Help developers build privacy-preserving applications through community sessions.",
+              "Builder Base": "Organize events and workshops with the core team.",
+            }[role.company]}</p>
+          </div>
+        ))}
       </section>
-      <section id="leetcode-stats">
-        <BlurFade delay={BLUR_FADE_DELAY * 12.5}>
-          <LeetCodeStatsSection />
-        </BlurFade>
+      <section id="hackathons" className="sky-list">
+        <h2>Hackathons &amp; Awards</h2>
+        {[...DATA.hackathons].reverse().slice(0, 3).map(award => (
+          <div className="sky-list-entry" key={award.title}>
+            <div><h3>{award.title}</h3><span>{award.dates}</span></div>
+            <p>{award.win}</p>
+          </div>
+        ))}
       </section>
-      <section id="hackathons">
-        <BlurFade delay={BLUR_FADE_DELAY * 13}>
-          <HackathonsSection />
-        </BlurFade>
-      </section>
-      <section id="contact">
-        <BlurFade delay={BLUR_FADE_DELAY * 16}>
-          <ContactSection />
-        </BlurFade>
-      </section>
-      <BlurFade delay={BLUR_FADE_DELAY * 17}>
-        <GallerySection />
-      </BlurFade>
-      <section id="quote">
-        <BlurFade delay={BLUR_FADE_DELAY * 18}>
-          <QuoteSection />
-        </BlurFade>
-      </section>
-
-      {/* Footer Credits */}
-      <footer className="text-center text-xs text-muted-foreground/55 space-y-1 select-none mt-16 pb-8">
-        <p>
-          Design &amp; Modified by <span className="font-semibold text-muted-foreground/80">Ahir</span>
-        </p>
-        <p>&copy; 2026. All rights reserved.</p>
+      <footer id="contact" className="sky-contact" aria-labelledby="contact-title">
+        <div className="sky-contact-top">
+          <div><p>Have something in mind?</p><h2 id="contact-title">Let&apos;s<br />connect.</h2></div>
+          <p className="sky-contact-description">Open to backend, systems, and blockchain engineering opportunities.</p>
+        </div>
+        <div className="sky-contact-bottom">
+          <div className="sky-contact-links">
+            <a href={`mailto:${DATA.contact.email}`}><Mail size={16} aria-hidden />{DATA.contact.email}</a>
+            <div>{Object.values(DATA.contact.social).filter(profile => profile.navbar).map(profile => <a key={profile.url} href={profile.url}>{profile.name}</a>)}<Link href="/gallery">Gallery</Link><Link href="/resume">Résumé</Link></div>
+          </div>
+          <p className="sky-contact-location">Based in<br />{DATA.location}</p>
+        </div>
+        <div className="sky-skyline" aria-hidden="true" />
       </footer>
     </main>
   );
