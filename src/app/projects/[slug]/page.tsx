@@ -56,7 +56,7 @@ export default async function ProjectPage({
   })?.href;
 
   return (
-    <main className="min-h-dvh flex flex-col gap-10">
+    <main className="edition-inner edition-project-page min-h-dvh flex flex-col gap-10">
       <article className="flex flex-col gap-8">
         <div className="flex flex-col gap-3">
           <Link href="/#projects" className="text-sm text-muted-foreground underline underline-offset-4">

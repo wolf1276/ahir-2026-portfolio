@@ -4,20 +4,22 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import Link from "next/link";
 import "./globals.css";
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  weight: ["400", "500", "600", "700"],
+
+const editionBody = localFont({
+  src: "../../public/fonts/CabinetGrotesk-Medium.ttf",
+  variable: "--edition-body",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-mono",
+const editionDisplay = localFont({
+  src: "../../public/fonts/ClashDisplay-Semibold.ttf",
+  variable: "--edition-display",
+  weight: "600",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -50,26 +52,28 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased relative",
-          geist.variable,
-          geistMono.variable
+          "min-h-screen edition-body antialiased relative",
+          editionBody.variable,
+          editionDisplay.variable
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="light">
           <TooltipProvider delayDuration={0}>
-            <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
-              <FlickeringGrid
-                className="h-full w-full"
-                squareSize={2}
-                gridGap={2}
-                style={{
-                  maskImage: "linear-gradient(to bottom, black, transparent)",
-                  WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-                }}
-              />
-            </div>
-            <div className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
-              {children}
+            <a href="#edition-content" className="edition-skip">Skip to content</a>
+            <div className="edition-frame">
+              <div className="edition-folio" aria-hidden="true"><span>Personal portfolio</span><span>Kolkata, India / 2026</span></div>
+              <div className="edition-sheet">
+                <header className="edition-nav">
+                  <Link href="/" className="edition-brand" aria-label="Ahir Sarkar home">as<span>.</span></Link>
+                  <nav aria-label="Portfolio">
+                    <Link href="/#about">About</Link>
+                    <Link href="/#projects">Projects</Link>
+                    <Link href="/resume">Resume</Link>
+                    <Link href="/#contact">Contact</Link>
+                  </nav>
+                </header>
+                <div id="edition-content" tabIndex={-1}>{children}</div>
+              </div>
             </div>
             <Navbar />
           </TooltipProvider>

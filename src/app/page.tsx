@@ -13,7 +13,7 @@ import ProjectsSection from "@/components/section/projects-section";
 import WorkSection from "@/components/section/work-section";
 import GitHubActivitySection from "@/components/section/github-activity-section";
 import LeetCodeStatsSection from "@/components/section/leetcode-stats-section";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import QuoteSection from "@/components/section/quote-section";
 import type { Metadata } from "next";
 
@@ -91,43 +91,41 @@ const BLUR_FADE_DELAY = 0.04;
 
 export default function Page() {
   return (
-    <main className="min-h-dvh flex flex-col gap-14 relative">
+    <main className="edition-home">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
-            <div className="gap-2 flex flex-col order-2 md:order-1">
-              <h1>
-                <BlurFadeText
-                  delay={BLUR_FADE_DELAY}
-                  className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
-                  yOffset={8}
-                  text="Ahir Sarkar"
-                />
-              </h1>
-              <BlurFadeText
-                className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text="Blockchain & Backend Developer"
-              />
-              <BlurFadeText
-                className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text="I build payment protocols, data tools, and backend systems. I care about how software behaves when a transaction fails, a request repeats, or the inputs are wrong."
-              />
-            </div>
-            <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
-              <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
+      <section id="hero" aria-labelledby="edition-name">
+        <div className="edition-hero-stage">
+          <h1 id="edition-name">
+            <BlurFadeText delay={BLUR_FADE_DELAY} className="edition-name" yOffset={8} text="Ahir Sarkar" />
+          </h1>
+          <div className="edition-hero-lede">
+            <BlurFadeText
+              delay={BLUR_FADE_DELAY}
+              className="edition-lede"
+              text="I build payment protocols, data tools, and backend systems. I care about how software behaves when a transaction fails, a request repeats, or the inputs are wrong."
+            />
+            <a className="edition-stamp" href="#projects" aria-label="Jump to projects"><ArrowDownRight size={25} strokeWidth={2.7} aria-hidden="true" /></a>
+          </div>
+          <BlurFade delay={BLUR_FADE_DELAY} className="edition-portrait">
+            <div className="edition-portrait-print">
+              <Avatar className="edition-avatar">
                 <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
                 <AvatarFallback>{DATA.initials}</AvatarFallback>
               </Avatar>
-            </BlurFade>
-          </div>
+              <span className="edition-portrait-cross" aria-hidden="true">+</span>
+            </div>
+          </BlurFade>
+          <div className="edition-ticket" aria-hidden="true"><span>Fig. 01</span><span className="edition-barcode" /><span>AS / 2026</span></div>
+          <span className="edition-stage-index" aria-hidden="true">Profile / 01<br />Digital edition</span>
+        </div>
+        <div className="edition-role-band">
+          <BlurFadeText delay={BLUR_FADE_DELAY} className="edition-role" text="Blockchain & Backend Developer" />
+          <span aria-hidden="true">AS / 01</span>
         </div>
       </section>
       <section id="about">
@@ -254,7 +252,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <BlurFade delay={BLUR_FADE_DELAY * 11}>
+      <BlurFade className="edition-projects" delay={BLUR_FADE_DELAY * 11}>
         <ProjectsSection />
       </BlurFade>
       <section id="github-activity">
@@ -277,7 +275,7 @@ export default function Page() {
           <ContactSection />
         </BlurFade>
       </section>
-      <BlurFade delay={BLUR_FADE_DELAY * 17}>
+      <BlurFade className="edition-gallery" delay={BLUR_FADE_DELAY * 17}>
         <GallerySection />
       </BlurFade>
       <section id="quote">
@@ -287,7 +285,7 @@ export default function Page() {
       </section>
 
       {/* Footer Credits */}
-      <footer className="text-center text-xs text-muted-foreground/55 space-y-1 select-none mt-16 pb-8">
+      <footer className="edition-credits text-center text-xs space-y-1 select-none">
         <p>
           Built and maintained by <span className="font-semibold text-muted-foreground/80">Ahir</span>
         </p>
