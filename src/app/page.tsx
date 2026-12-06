@@ -20,7 +20,7 @@ import type { Metadata } from "next";
 const SITE_URL = "https://www.ahirrr.in/";
 const HOME_TITLE = "Ahir Sarkar | Web3 Developer & CAD Designer";
 const HOME_DESCRIPTION =
-  "Ahir Sarkar is a Web3 developer and CAD designer from Kolkata, building blockchain products, open-source projects, and engineering solutions.";
+  "Ahir Sarkar is a Web3 developer, CAD designer, and Stellar Ambassador in Kolkata. Explore his blockchain projects, open-source work, and developer events.";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -146,6 +146,11 @@ export default function Page() {
               >
                 {DATA.summary}
               </Markdown>
+              <p className="mt-3">
+                At IEM Kolkata, I co-hosted{" "}
+                <a href="https://luma.com/crclyagg">Road to Devcon with ETH Kolkata</a>,
+                a campus event introducing students to Ethereum and Web3.
+              </p>
             </div>
 <BlurFade delay={BLUR_FADE_DELAY * 4.5} className="mt-4">
   <Button asChild>
