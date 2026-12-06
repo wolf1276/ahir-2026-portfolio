@@ -76,7 +76,7 @@ export default async function ProjectPage({
             alt={`Original project visual for ${project.label}`}
             width={1397}
             height={755}
-            sizes="(max-width: 768px) 100vw, 880px"
+            sizes="(max-width: 940px) 88vw, 784px"
             className="press-case-image w-full border object-cover"
             priority
           />

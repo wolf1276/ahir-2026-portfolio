@@ -19,7 +19,7 @@ export default function ProjectsSection() {
               <p className="press-card-index"><span>Project {String(index + 1).padStart(2, "0")}</span><span>{project.dates}</span></p>
               <h3><Link href={href}>{project.label}</Link></h3>
               <Link href={href} className="press-card-cover" aria-label={`View ${project.label} project page`}>
-                {project.image && <Image src={project.image} alt={`Original project visual for ${project.label}`} width={1397} height={755} sizes="(max-width: 620px) 88vw, (max-width: 900px) 42vw, 240px" />}
+                {project.image && <Image src={project.image} alt={`Original project visual for ${project.label}`} width={1397} height={755} sizes="(max-width: 519px) 88vw, (max-width: 1039px) 44vw, 235px" />}
               </Link>
               <p className="press-card-copy">{project.description}</p>
               <ul className="press-tech" aria-label={`${project.label} technologies`}>
