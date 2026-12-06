@@ -17,7 +17,7 @@ export default function ContactSection() {
           transition={{ duration: 0.5, ease: "easeOut" }}
         >
           <span className="sr-only">Contact: </span>
-          Let&apos;s Build Something Together
+          Let&apos;s Talk Engineering
         </motion.h2>
 
         <motion.div 

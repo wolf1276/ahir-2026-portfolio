@@ -26,9 +26,7 @@ export default function ProjectsSection() {
                     <div className="flex flex-col gap-y-3 items-center justify-center">
                         <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Projects</h2>
                         <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
-                            I&apos;ve worked on a variety of projects, from simple
-                            websites to complex web applications. Here are a few of my
-                            favorites.
+                            Selected builds in blockchain protocols and full-stack development. Each project links to its source code.
                         </p>
                     </div>
                 </div>
@@ -42,7 +40,7 @@ export default function ProjectsSection() {
                             <ProjectCard
                                 href={`/projects/${slugify(project.title)}`}
                                 key={project.title}
-                                title={project.title}
+                                title={project.label}
                                 description={project.description}
                                 dates={project.dates}
                                 tags={project.technologies}
