@@ -32,7 +32,7 @@ export default function ProjectsSection() {
                         </p>
                     </div>
                     </div>
-                    <Image className="sky-feature-art" src="/sky/zekura.webp" alt="" width={744} height={560} sizes="(max-width: 720px) 100vw, 780px" />
+                    <Image className="sky-feature-art" src="/sky/flow-study.webp" alt="" width={1360} height={664} sizes="(max-width: 720px) 100vw, 780px" />
                 </div>
                 <div className="sky-project-grid grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto auto-rows-fr">
                     {DATA.projects.map((project, id) => (
