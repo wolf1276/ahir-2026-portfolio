@@ -227,3 +227,43 @@ body:has(.manual-home) .portfolio-frame { max-width: none; padding: 0; }
 @media (max-width: 760px) {
   .manual-project-scene { min-height: min(74svh, 43rem); }
 }
+
+/* The next chapter rises over the last in the same two-column composition. */
+.manual-project-index { position: relative; isolation: isolate; }
+.manual-projects .manual-chapter {
+  position: relative;
+  background: var(--manual-sheet);
+  padding-block: clamp(1rem, 3.3vw, 2.6rem);
+}
+.manual-chapter .manual-feature-copy h3 {
+  font-size: clamp(2.2rem, 4.65vw, 4.65rem);
+}
+.manual-chapter .manual-flow { margin-block: .95rem .65rem; }
+.manual-chapter .manual-flow li { padding-block: .5rem; }
+.manual-chapter .manual-figure-screenshot .manual-plate-media {
+  display: grid;
+  place-items: center;
+  min-height: clamp(180px, 34vw, 490px);
+  padding: clamp(.6rem, 3vw, 2.5rem);
+  border-inline: 1px solid var(--manual-rule);
+  background: var(--manual-plate);
+  background-image: linear-gradient(#a9b5ee55 1px, transparent 1px), linear-gradient(90deg, #a9b5ee55 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.manual-chapter .manual-figure-screenshot img { border: 1px solid var(--manual-rule); filter: grayscale(1); }
+@media (min-width: 1000px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .manual-projects .manual-chapter {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+  }
+  .manual-projects .manual-chapter .manual-project-reveal {
+    animation: none;
+  }
+  .manual-chapter .manual-figure > img {
+    width: auto;
+    max-width: 100%;
+    max-height: 70svh;
+    margin-inline: auto;
+  }
+}

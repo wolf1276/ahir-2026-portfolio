@@ -11,9 +11,9 @@ import ProjectsSection from "@/components/section/projects-section";
 import WorkSection from "@/components/section/work-section";
 import GitHubActivitySection from "@/components/section/github-activity-section";
 import LeetCodeStatsSection from "@/components/section/leetcode-stats-section";
-import { ArrowUpRight } from "lucide-react";
 import QuoteSection from "@/components/section/quote-section";
 import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
 
 const SITE_URL = "https://www.ahirrr.in/";
 const HOME_TITLE = "Ahir Sarkar | Blockchain & Backend Developer";
@@ -123,30 +123,7 @@ export default function Page() {
         </div>
       </section>
 
-      <ProjectsSection lead={(
-        <article id="project-paygig" className="manual-feature manual-project-scene" aria-labelledby="manual-feature-title">
-        <div className="manual-feature-copy manual-project-reveal">
-          <p className="manual-label">01 / PayGig</p>
-          <h3 id="manual-feature-title">Milestone<br /> payments.</h3>
-          <p className="manual-deck">A Solana protocol prototype for milestone-based freelance payments.</p>
-          <ol className="manual-flow" aria-label="PayGig milestone payment flow">
-            <li><span>01</span><div><strong>Fund a milestone</strong><p>A client deposits the milestone’s payment.</p></div></li>
-            <li><span>02</span><div><strong>Hold in escrow</strong><p>Funds sit in a program-controlled token account, not a personal wallet.</p></div></li>
-            <li><span>03</span><div><strong>Release to the freelancer</strong><p>Approval or the protocol’s timeout rules allow a payout.</p></div></li>
-          </ol>
-          <div className="manual-feature-actions">
-            <Link className="manual-cta" href="/projects/doodle">Open PayGig <ArrowUpRight aria-hidden className="size-4" /></Link>
-            <a href="https://github.com/wolf1276/doodle-hexafalls" target="_blank" rel="noopener noreferrer">Source ↗</a>
-          </div>
-        </div>
-
-        <figure className="manual-figure manual-project-reveal">
-          <div className="manual-figure-head"><span>FIG. 01 / PAYGIG</span><span>PROTOCOL SCHEMATIC</span></div>
-          <Image src="/manual/paygig-escrow.svg" alt="Exploded two-dimensional diagram of funding, escrow program, PDA vault, and release to a freelancer" width={660} height={520} sizes="(max-width: 760px) 94vw, 710px" priority unoptimized />
-          <figcaption><span>01—04 / Milestone escrow flow</span><span>Prototype · not deployed</span></figcaption>
-        </figure>
-      </article>
-      )} />
+      <ProjectsSection />
 
       <div className="press-ledger manual-ledger">
         <section id="work">
