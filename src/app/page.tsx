@@ -11,7 +11,7 @@ import ProjectsSection from "@/components/section/projects-section";
 import WorkSection from "@/components/section/work-section";
 import GitHubActivitySection from "@/components/section/github-activity-section";
 import LeetCodeStatsSection from "@/components/section/leetcode-stats-section";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import QuoteSection from "@/components/section/quote-section";
 import type { Metadata } from "next";
 
@@ -89,49 +89,59 @@ const BLUR_FADE_DELAY = 0.04;
 
 export default function Page() {
   return (
-    <main className="press-page press-home">
+    <main className="press-page press-home lab-home">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <header className="press-masthead" id="hero">
-        <div className="press-folio"><span>Portfolio</span><span>Developer edition</span><span>Kolkata · India</span></div>
-        <h1>{DATA.name}</h1>
-        <nav className="press-nav" aria-label="Portfolio">
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#work">Experience</a>
-          <a href="#contact">Contact</a>
+      <header className="lab-top">
+        <a href="#hero" className="lab-brand" aria-label="Ahir Sarkar, home"><b>AS</b><span>Ahir Sarkar</span></a>
+        <nav className="lab-nav" aria-label="Portfolio">
+          <a href="#projects">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
         </nav>
+        <a className="lab-top-resume" href="/resume">Résumé <span aria-hidden>↗</span></a>
       </header>
-      <section id="about" aria-labelledby="press-lead-title" className="press-lead">
-        <aside className="press-identity">
-          <Image src={DATA.avatarUrl} alt={DATA.name} width={420} height={460} sizes="(max-width: 619px) 188px, (max-width: 1056px) 26vw, 270px" priority />
-          <p>{DATA.name}</p>
-          <Link href="/resume" className="press-button">View Resume <span aria-hidden>↗</span></Link>
-        </aside>
-        <div className="press-lead-story">
-          <h2 id="press-lead-title">Blockchain &amp; Backend Developer</h2>
-          <p className="press-byline">About <span aria-hidden>·</span> {DATA.name}</p>
-          <div className="press-columns">
-            <p>I build payment protocols, data tools, and backend systems. I care about how software behaves when a transaction fails, a request repeats, or the inputs are wrong.</p>
-            <Markdown>{DATA.summary}</Markdown>
-            <p>Start with <a href="https://github.com/wolf1276/aftertrace">Aftertrace</a> for data incident tooling or <a href="https://github.com/wolf1276/avensdex">Avensdex</a> for order matching and settlement.</p>
+
+      <section id="hero" className="lab-hero" aria-labelledby="lab-title">
+        <div className="lab-hero-copy">
+          <p className="lab-code"><span className="lab-dot" aria-hidden /> Developer portfolio <span className="lab-divider" aria-hidden /> Kolkata, India</p>
+          <h1 id="lab-title">Ahir<br /> Sarkar<span aria-hidden>.</span></h1>
+          <p className="lab-role">Blockchain &amp; Backend Developer</p>
+          <p className="lab-intro">I build payment protocols, data tools, and backend systems. I care about how software behaves when a transaction fails, a request repeats, or the inputs are wrong.</p>
+          <div className="lab-hero-actions">
+            <a className="lab-cta" href="#projects">Explore projects <ArrowDownRight aria-hidden className="size-4" /></a>
+            <a className="lab-inline" href={DATA.contact.social.GitHub.url} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </div>
+        <figure className="lab-portrait">
+          <div className="lab-portrait-meta"><span>AS / 01</span><span>PROFILE</span></div>
+          <div className="lab-portrait-image">
+            <Image src={DATA.avatarUrl} alt={DATA.name} width={420} height={460} sizes="(max-width: 720px) 78vw, 460px" priority />
+          </div>
+          <figcaption className="lab-portrait-meta"><span>AHIR SARKAR</span><span>KOLKATA · IN</span></figcaption>
+        </figure>
       </section>
-      <div className="press-profiles">
-        <p>Public profiles</p>
-        <nav aria-label="Public profiles">
-          {Object.entries(DATA.contact.social).filter(([, profile]) => profile.navbar).map(([name, profile]) => (
-            <a key={name} href={profile.url} target="_blank" rel="noopener noreferrer">{name}</a>
-          ))}
-        </nav>
-      </div>
+
       <ProjectsSection />
-      <div className="press-ledger">
+
+      <section id="about" className="lab-about" aria-labelledby="lab-about-title">
+        <div>
+          <p className="lab-code">01 / Background</p>
+          <h2 id="lab-about-title">About me.</h2>
+        </div>
+        <div className="lab-about-copy">
+          <Markdown>{DATA.summary}</Markdown>
+          <p>Start with <a href="https://github.com/wolf1276/aftertrace">Aftertrace</a> for data incident tooling or <a href="https://github.com/wolf1276/avensdex">Avensdex</a> for order matching and settlement.</p>
+          <nav className="lab-socials" aria-label="Public profiles">
+            {Object.entries(DATA.contact.social).filter(([, profile]) => profile.navbar).map(([name, profile]) => (
+              <a key={name} href={profile.url} target="_blank" rel="noopener noreferrer">{name} <span aria-hidden>↗</span></a>
+            ))}
+          </nav>
+        </div>
+      </section>
+      <div className="press-ledger lab-ledger">
         <section id="work">
           <div className="flex min-h-0 flex-col gap-y-6">
             <BlurFade delay={BLUR_FADE_DELAY * 5}>
@@ -197,37 +207,27 @@ export default function Page() {
             </div>
           </div>
         </section>
-        <section id="skills">
-          <div className="flex min-h-0 flex-col gap-y-4">
-            <BlurFade delay={BLUR_FADE_DELAY * 9}>
-              <h2 className="text-xl font-bold">Skills</h2>
-            </BlurFade>
-            <div className="grid grid-cols-1 min-[740px]:grid-cols-2 gap-x-5 gap-y-4">
-              {Object.entries(DATA.skills).map(([category, skills]) => (
-                <div key={category} className="flex flex-col gap-y-2">
-                  <BlurFade delay={BLUR_FADE_DELAY * 9.5}>
-                    <h3 className="text-sm font-semibold text-muted-foreground">{category}</h3>
-                  </BlurFade>
-                  <div className="flex flex-wrap gap-2">
-                    {skills.map((skill, id) => (
-                      <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                        <div className="border bg-background border-border min-h-8 w-fit px-2.5 py-1 flex items-center gap-1.5">
-                          {("icon" in skill && typeof skill.icon === "function") && (
-                            // @ts-ignore
-                            <skill.icon className="size-4 rounded overflow-hidden object-contain" />
-                          )}
-                          <span className="text-foreground text-sm font-medium">{skill.name}</span>
-                        </div>
-                      </BlurFade>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
       </div>
-      <div className="press-activity">
+
+      <section id="skills" className="lab-skills" aria-labelledby="lab-skills-title">
+        <p className="lab-code">02 / Toolkit</p>
+        <h2 id="lab-skills-title">Skills.</h2>
+        <div className="lab-skill-grid">
+          {[
+            { group: "Web2", description: "Applications & APIs", items: ["TypeScript", "Node.js", "React / Next.js", "PostgreSQL", "REST APIs"] },
+            { group: "Web3", description: "Protocols & contracts", items: ["Rust", "Solidity", "Soroban", "Compact"] },
+            { group: "CAD", description: "Mechanical design", items: ["SOLIDWORKS", "Fusion 360", "AutoCAD", "Autodesk Inventor"] },
+          ].map(({ group, description, items }) => (
+            <article key={group} className="lab-skill">
+              <p className="lab-code">{description}</p>
+              <h3>{group}</h3>
+              <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <div className="press-activity lab-activity">
         <div>
           <BlurFade delay={BLUR_FADE_DELAY * 12}>
             <GitHubActivitySection />
@@ -239,12 +239,12 @@ export default function Page() {
           </BlurFade>
         </div>
       </div>
-      <div className="press-section">
+      <div className="press-section lab-achievements">
         <BlurFade delay={BLUR_FADE_DELAY * 13}>
           <HackathonsSection />
         </BlurFade>
       </div>
-      <section id="contact" className="press-section">
+      <section id="contact" className="press-section lab-contact">
         <BlurFade delay={BLUR_FADE_DELAY * 16}>
           <ContactSection />
         </BlurFade>
