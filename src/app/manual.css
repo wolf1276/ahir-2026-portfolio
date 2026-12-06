@@ -72,7 +72,7 @@ body:has(.manual-home) .portfolio-frame { max-width: none; padding: 0; }
   gap: clamp(1rem, 4.5vw, 4.5rem);
   padding-block: clamp(1.35rem, 4.3vw, 3.35rem) clamp(2.15rem, 5.1vw, 4.1rem);
 }
-.manual-feature h2, .manual-section-heading h2, .manual-about h2, .manual-skills h2 {
+.manual-feature h3, .manual-section-heading h2, .manual-about h2, .manual-skills h2 {
   color: var(--manual-ink);
   font: 400 clamp(2.25rem, 5.2vw, 5.35rem)/.97 Georgia, serif;
   letter-spacing: -.055em;
@@ -189,4 +189,41 @@ body:has(.manual-home) .portfolio-frame { max-width: none; padding: 0; }
   .manual-skill-index > div + div { border-left: 0; }
   .manual-skill-index > div { padding: .7rem 0; }
   .manual-utility { font-size: .6rem; }
+}
+
+/* Full project chapters, revealed by normal page scrolling. No scroll hijack. */
+.manual-home .manual-about {
+  margin-top: clamp(.8rem, 2.9vw, 2rem);
+}
+.manual-projects .manual-feature {
+  margin-top: 0;
+  border-top: 1px solid var(--faint-rule);
+}
+.manual-project-scene {
+  min-height: min(82svh, 54rem);
+  align-content: center;
+  align-items: center;
+  scroll-margin-top: 1rem;
+}
+.manual-project-scene .manual-project-reveal {
+  min-width: 0;
+}
+@keyframes manual-project-enter {
+  from { opacity: .32; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .manual-project-reveal {
+      animation: manual-project-enter linear both;
+      animation-timeline: view(block);
+      animation-range: entry 2% entry 78%;
+    }
+    .manual-project-reveal:focus-within {
+      animation: none;
+    }
+  }
+}
+@media (max-width: 760px) {
+  .manual-project-scene { min-height: min(74svh, 43rem); }
 }

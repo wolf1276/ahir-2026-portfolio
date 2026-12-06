@@ -109,11 +109,26 @@ export default function Page() {
         </div>
       </header>
 
-      <section className="manual-feature" aria-labelledby="manual-feature-title">
-        <div className="manual-feature-copy">
-          <p className="manual-label">Selected build / 01</p>
-          <h2 id="manual-feature-title">Milestone<br /> payments.</h2>
-          <p className="manual-deck">I build payment protocols, data tools, and backend systems. I care about how software behaves when a transaction fails, a request repeats, or the inputs are wrong.</p>
+      <section id="about" className="manual-about" aria-labelledby="manual-about-title">
+        <div>
+          <p className="manual-label">02 / Background</p>
+          <h2 id="manual-about-title">About me.</h2>
+          <Image src={DATA.avatarUrl} alt={DATA.name} width={120} height={120} className="manual-portrait" loading="lazy" />
+        </div>
+        <div className="manual-about-text">
+          <p>I build payment protocols, data tools, and backend systems. I care about how software behaves when a transaction fails, a request repeats, or the inputs are wrong.</p>
+          <Markdown>{DATA.summary}</Markdown>
+          <p>Start with <a href="https://github.com/wolf1276/aftertrace">Aftertrace</a> for data incident tooling or <a href="https://github.com/wolf1276/avensdex">Avensdex</a> for order matching and settlement.</p>
+          <Link href="/resume">View résumé ↗</Link>
+        </div>
+      </section>
+
+      <ProjectsSection lead={(
+        <article id="project-paygig" className="manual-feature manual-project-scene" aria-labelledby="manual-feature-title">
+        <div className="manual-feature-copy manual-project-reveal">
+          <p className="manual-label">01 / PayGig</p>
+          <h3 id="manual-feature-title">Milestone<br /> payments.</h3>
+          <p className="manual-deck">A Solana protocol prototype for milestone-based freelance payments.</p>
           <ol className="manual-flow" aria-label="PayGig milestone payment flow">
             <li><span>01</span><div><strong>Fund a milestone</strong><p>A client deposits the milestone’s payment.</p></div></li>
             <li><span>02</span><div><strong>Hold in escrow</strong><p>Funds sit in a program-controlled token account, not a personal wallet.</p></div></li>
@@ -125,27 +140,13 @@ export default function Page() {
           </div>
         </div>
 
-        <figure className="manual-figure">
+        <figure className="manual-figure manual-project-reveal">
           <div className="manual-figure-head"><span>FIG. 01 / PAYGIG</span><span>PROTOCOL SCHEMATIC</span></div>
           <Image src="/manual/paygig-escrow.svg" alt="Exploded two-dimensional diagram of funding, escrow program, PDA vault, and release to a freelancer" width={660} height={520} sizes="(max-width: 760px) 94vw, 710px" priority unoptimized />
           <figcaption><span>01—04 / Milestone escrow flow</span><span>Prototype · not deployed</span></figcaption>
         </figure>
-      </section>
-
-      <ProjectsSection />
-
-      <section id="about" className="manual-about" aria-labelledby="manual-about-title">
-        <div>
-          <p className="manual-label">02 / Background</p>
-          <h2 id="manual-about-title">About.</h2>
-          <Image src={DATA.avatarUrl} alt={DATA.name} width={120} height={120} className="manual-portrait" loading="lazy" />
-        </div>
-        <div className="manual-about-text">
-          <Markdown>{DATA.summary}</Markdown>
-          <p>Start with <a href="https://github.com/wolf1276/aftertrace">Aftertrace</a> for data incident tooling or <a href="https://github.com/wolf1276/avensdex">Avensdex</a> for order matching and settlement.</p>
-          <Link href="/resume">View résumé ↗</Link>
-        </div>
-      </section>
+      </article>
+      )} />
 
       <div className="press-ledger manual-ledger">
         <section id="work">
