@@ -89,49 +89,65 @@ const BLUR_FADE_DELAY = 0.04;
 
 export default function Page() {
   return (
-    <main className="press-page press-home">
+    <main className="press-page press-home manual-home">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <header className="press-masthead" id="hero">
-        <div className="press-folio"><span>Portfolio</span><span>Developer edition</span><span>Kolkata · India</span></div>
-        <h1>{DATA.name}</h1>
-        <nav className="press-nav" aria-label="Portfolio">
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#work">Experience</a>
-          <a href="#contact">Contact</a>
-        </nav>
+      <header id="hero" className="manual-masthead">
+        <div className="manual-utility">
+          <a href="#hero">AHIR / PORTFOLIO</a>
+          <nav aria-label="Portfolio navigation">
+            <a href="#projects">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a><Link href="/resume">Résumé ↗</Link>
+          </nav>
+        </div>
+        <div className="manual-title">
+          <h1>Ahir Sarkar</h1>
+          <p>Blockchain &amp; Backend Developer<br /><span>Kolkata, India</span></p>
+        </div>
       </header>
-      <section id="about" aria-labelledby="press-lead-title" className="press-lead">
-        <aside className="press-identity">
-          <Image src={DATA.avatarUrl} alt={DATA.name} width={420} height={460} sizes="(max-width: 619px) 188px, (max-width: 1056px) 26vw, 270px" priority />
-          <p>{DATA.name}</p>
-          <Link href="/resume" className="press-button">View Resume <span aria-hidden>↗</span></Link>
-        </aside>
-        <div className="press-lead-story">
-          <h2 id="press-lead-title">Blockchain &amp; Backend Developer</h2>
-          <p className="press-byline">About <span aria-hidden>·</span> {DATA.name}</p>
-          <div className="press-columns">
-            <p>I build payment protocols, data tools, and backend systems. I care about how software behaves when a transaction fails, a request repeats, or the inputs are wrong.</p>
-            <Markdown>{DATA.summary}</Markdown>
-            <p>Start with <a href="https://github.com/wolf1276/aftertrace">Aftertrace</a> for data incident tooling or <a href="https://github.com/wolf1276/avensdex">Avensdex</a> for order matching and settlement.</p>
+
+      <section className="manual-feature" aria-labelledby="manual-feature-title">
+        <div className="manual-feature-copy">
+          <p className="manual-label">Selected build / 01</p>
+          <h2 id="manual-feature-title">Milestone<br /> payments.</h2>
+          <p className="manual-deck">I build payment protocols, data tools, and backend systems. I care about how software behaves when a transaction fails, a request repeats, or the inputs are wrong.</p>
+          <ol className="manual-flow" aria-label="PayGig milestone payment flow">
+            <li><span>01</span><div><strong>Fund a milestone</strong><p>A client deposits the milestone’s payment.</p></div></li>
+            <li><span>02</span><div><strong>Hold in escrow</strong><p>Funds sit in a program-controlled token account, not a personal wallet.</p></div></li>
+            <li><span>03</span><div><strong>Release to the freelancer</strong><p>Approval or the protocol’s timeout rules allow a payout.</p></div></li>
+          </ol>
+          <div className="manual-feature-actions">
+            <Link className="manual-cta" href="/projects/doodle">Open PayGig <ArrowUpRight aria-hidden className="size-4" /></Link>
+            <a href="https://github.com/wolf1276/doodle-hexafalls" target="_blank" rel="noopener noreferrer">Source ↗</a>
           </div>
         </div>
+
+        <figure className="manual-figure">
+          <div className="manual-figure-head"><span>FIG. 01 / PAYGIG</span><span>PROTOCOL SCHEMATIC</span></div>
+          <Image src="/manual/paygig-escrow.svg" alt="Exploded two-dimensional diagram of funding, escrow program, PDA vault, and release to a freelancer" width={660} height={520} sizes="(max-width: 760px) 94vw, 710px" priority unoptimized />
+          <figcaption><span>01—04 / Milestone escrow flow</span><span>Prototype · not deployed</span></figcaption>
+        </figure>
       </section>
-      <div className="press-profiles">
-        <p>Public profiles</p>
-        <nav aria-label="Public profiles">
-          {Object.entries(DATA.contact.social).filter(([, profile]) => profile.navbar).map(([name, profile]) => (
-            <a key={name} href={profile.url} target="_blank" rel="noopener noreferrer">{name}</a>
-          ))}
-        </nav>
-      </div>
+
       <ProjectsSection />
-      <div className="press-ledger">
+
+      <section id="about" className="manual-about" aria-labelledby="manual-about-title">
+        <div>
+          <p className="manual-label">02 / Background</p>
+          <h2 id="manual-about-title">About.</h2>
+          <Image src={DATA.avatarUrl} alt={DATA.name} width={120} height={120} className="manual-portrait" loading="lazy" />
+        </div>
+        <div className="manual-about-text">
+          <Markdown>{DATA.summary}</Markdown>
+          <p>Start with <a href="https://github.com/wolf1276/aftertrace">Aftertrace</a> for data incident tooling or <a href="https://github.com/wolf1276/avensdex">Avensdex</a> for order matching and settlement.</p>
+          <Link href="/resume">View résumé ↗</Link>
+        </div>
+      </section>
+
+      <div className="press-ledger manual-ledger">
         <section id="work">
           <div className="flex min-h-0 flex-col gap-y-6">
             <BlurFade delay={BLUR_FADE_DELAY * 5}>
@@ -197,36 +213,22 @@ export default function Page() {
             </div>
           </div>
         </section>
-        <section id="skills">
-          <div className="flex min-h-0 flex-col gap-y-4">
-            <BlurFade delay={BLUR_FADE_DELAY * 9}>
-              <h2 className="text-xl font-bold">Skills</h2>
-            </BlurFade>
-            <div className="grid grid-cols-1 min-[740px]:grid-cols-2 gap-x-5 gap-y-4">
-              {Object.entries(DATA.skills).map(([category, skills]) => (
-                <div key={category} className="flex flex-col gap-y-2">
-                  <BlurFade delay={BLUR_FADE_DELAY * 9.5}>
-                    <h3 className="text-sm font-semibold text-muted-foreground">{category}</h3>
-                  </BlurFade>
-                  <div className="flex flex-wrap gap-2">
-                    {skills.map((skill, id) => (
-                      <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                        <div className="border bg-background border-border min-h-8 w-fit px-2.5 py-1 flex items-center gap-1.5">
-                          {("icon" in skill && typeof skill.icon === "function") && (
-                            // @ts-ignore
-                            <skill.icon className="size-4 rounded overflow-hidden object-contain" />
-                          )}
-                          <span className="text-foreground text-sm font-medium">{skill.name}</span>
-                        </div>
-                      </BlurFade>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
       </div>
+
+      <section id="skills" className="manual-skills" aria-labelledby="manual-skills-title">
+        <p className="manual-label">03 / Tools</p>
+        <h2 id="manual-skills-title">Selected skills.</h2>
+        <div className="manual-skill-index">
+          {[
+            { label: "Web2", skills: ["TypeScript", "Node.js", "React / Next.js", "PostgreSQL", "REST APIs"] },
+            { label: "Web3", skills: ["Rust", "Solidity", "Soroban", "Compact"] },
+            { label: "CAD", skills: ["SOLIDWORKS", "Fusion 360", "AutoCAD", "Autodesk Inventor"] },
+          ].map(({ label, skills }) => (
+            <div key={label}><h3>{label}</h3><ul>{skills.map(skill => <li key={skill}>{skill}</li>)}</ul></div>
+          ))}
+        </div>
+      </section>
+
       <div className="press-activity">
         <div>
           <BlurFade delay={BLUR_FADE_DELAY * 12}>
@@ -258,12 +260,14 @@ export default function Page() {
         </BlurFade>
       </section>
 
-      {/* Footer Credits */}
-      <footer className="press-footer">
-        <p>
-          Built and maintained by <span className="font-semibold text-muted-foreground/80">Ahir</span>
-        </p>
-        <p>&copy; 2026. All rights reserved.</p>
+      <footer className="manual-footer">
+        <div><p className="manual-label">End of document</p><p>Built and maintained by Ahir. © 2026.</p></div>
+        <nav aria-label="Footer links">
+          {Object.entries(DATA.contact.social).filter(([, profile]) => profile.navbar).map(([name, profile]) => (
+            <a key={name} href={profile.url} target="_blank" rel="noopener noreferrer">{name} ↗</a>
+          ))}
+          <Link href="/resume">Résumé ↗</Link><a href={`mailto:${DATA.contact.email}`}>Email ↗</a>
+        </nav>
       </footer>
     </main>
   );

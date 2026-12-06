@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./press.css";
+import "./manual.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 
 const geist = localFont({
