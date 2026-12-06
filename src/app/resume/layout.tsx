@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Resume",
-  description: "View Ahir Sarkar's resume and experience as a Web3 developer and CAD designer.",
+  title: "Developer Résumé",
+  description: "View or download Ahir Sarkar’s developer résumé, with experience, education, and selected engineering projects.",
   alternates: { canonical: "/resume" },
 };
 

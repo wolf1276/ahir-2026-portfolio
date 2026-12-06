@@ -1,120 +1,60 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { Metadata } from "next";
-import { DATA } from "@/data/resume";
-import { slugify } from "@/lib/utils";
+import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
+import { ProjectFlow } from "@/components/developer/project-card";
+import { projects } from "@/data/developer-portfolio";
 
-type Project = (typeof DATA.projects)[number];
-
-function getProject(slug: string): Project | undefined {
-  return DATA.projects.find((project) => slugify(project.title) === slug);
-}
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return DATA.projects.map((project) => ({ slug: slugify(project.title) }));
+  return projects.map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
-
-  if (!project) return {};
-
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) notFound();
   return {
-    title: `${project.title} Project`,
-    description: project.description,
-    alternates: { canonical: `/projects/${slug}` },
-    openGraph: {
-      title: `${project.title} Project | Ahir Sarkar`,
-      description: project.description,
-      url: `https://www.ahirrr.in/projects/${slug}`,
-      type: "article",
-      images: project.image ? [{ url: project.image, alt: `Screenshot of ${project.title}` }] : undefined,
-    },
+    title: project.name,
+    description: project.summary,
+    alternates: { canonical: `/projects/${project.slug}` },
+    openGraph: { title: `${project.name} | Ahir Sarkar`, description: project.summary, url: `/projects/${project.slug}`, type: "article" },
   };
 }
 
-export default async function ProjectPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
-  const project = getProject(slug);
-
+  const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
-
-  const githubLink = project.links.find((link) => link.type.toLowerCase() === "github")?.href ?? project.href;
-  const liveLink = project.links.find((link) => {
-    const type = link.type.toLowerCase();
-    return type === "website" || type === "live demo" || type === "demo";
-  })?.href;
-
   return (
-    <main className="min-h-dvh flex flex-col gap-10">
-      <article className="flex flex-col gap-8">
-        <div className="flex flex-col gap-3">
-          <Link href="/#projects" className="text-sm text-muted-foreground underline underline-offset-4">
-            Back to projects
-          </Link>
-          <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl">{project.title}</h1>
-          <p className="text-muted-foreground">{project.dates}</p>
+    <main className="shell inner-page project-detail">
+      <Link className="text-link" href="/projects"><ArrowLeft size={16} aria-hidden="true" /> All projects</Link>
+      <header className="detail-header">
+        <p className="eyebrow mono" style={{ marginTop: "1.8rem" }}>{project.area} / {project.status}</p>
+        <h1 className="page-title">{project.name}</h1>
+        <p className="page-summary">{project.summary}</p>
+        <ul className="tags" aria-label="Technologies">{project.stack.map((tech) => <li key={tech}>{tech}</li>)}</ul>
+        <div className="detail-actions">
+          <a className="button primary" href={project.source}><Github size={17} aria-hidden="true" /> Read the code</a>
+          {project.demo && <a className="button" href={project.demo}>Open demo <ArrowUpRight size={17} aria-hidden="true" /></a>}
         </div>
-
-        {project.image && (
-          <Image
-            src={project.image}
-            alt={`Screenshot of ${project.title}`}
-            width={1397}
-            height={755}
-            sizes="(max-width: 768px) 100vw, 672px"
-            className="w-full rounded-xl border object-cover"
-            priority
-          />
-        )}
-
-        <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-bold">Problem solved</h2>
-          <p className="text-muted-foreground leading-relaxed">{project.description}</p>
+      </header>
+      <ProjectFlow project={project} />
+      {project.image && <Image className="detail-image" src={project.image} alt={`${project.name} project visual`} width={1400} height={750} sizes="(max-width: 720px) 100vw, 1120px" />}
+      <div className="detail-grid">
+        <section className="detail-block">
+          <h2>The engineering decisions</h2>
+          <p>{project.challenge}</p>
+          {project.decisions.map((decision) => <div key={decision.title}><h3>{decision.title}</h3><p>{decision.text}</p></div>)}
         </section>
-
-        <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-bold">My contribution</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            Built and documented this project as part of Ahir Sarkar&apos;s portfolio. The linked repository contains the project&apos;s implementation and source details.
-          </p>
+        <section className="detail-block">
+          <h2>What’s verifiable</h2>
+          <p>{project.verification}</p>
+          <a className="text-link" style={{ marginTop: "1rem" }} href={project.source}>Source and documentation <ArrowUpRight size={15} aria-hidden="true" /></a>
         </section>
-
-        <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-bold">Technologies used</h2>
-          <ul className="flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
-            {project.technologies.map((technology) => (
-              <li key={technology} className="rounded-full border px-3 py-1 text-sm text-muted-foreground">
-                {technology}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-bold">Project links</h2>
-          <div className="flex flex-wrap gap-4 text-sm">
-            <a href={githubLink} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-              View {project.title} on GitHub
-            </a>
-            {liveLink && (
-              <a href={liveLink} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                Open the {project.title} live demo
-              </a>
-            )}
-          </div>
-        </section>
-      </article>
+      </div>
     </main>
   );
 }

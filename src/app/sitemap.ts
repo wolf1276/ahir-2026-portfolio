@@ -1,28 +1,7 @@
-import { DATA } from "@/data/resume";
-import { slugify } from "@/lib/utils";
 import type { MetadataRoute } from "next";
-
-const SITE_URL = "https://www.ahirrr.in";
+import { person, projects } from "@/data/developer-portfolio";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages: MetadataRoute.Sitemap = [
-    {
-      url: `${SITE_URL}/`,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${SITE_URL}/resume`,
-      changeFrequency: "yearly",
-      priority: 0.7,
-    },
-  ];
-
-  const projectPages = DATA.projects.map((project) => ({
-    url: `${SITE_URL}/projects/${slugify(project.title)}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
-  return [...pages, ...projectPages];
+  return ["/", "/projects", "/resume", ...projects.map((project) => `/projects/${project.slug}`)]
+    .map((path) => ({ url: `${person.site}${path}` }));
 }

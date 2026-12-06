@@ -1,26 +1,25 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { projects } from "@/data/developer-portfolio";
 
 export const metadata: Metadata = {
-  title: "Gallery",
-  description: "Gallery of Ahir Sarkar's work and experiences.",
+  title: "Project Gallery",
+  description: "Project visuals from Ahir Sarkar’s developer portfolio.",
   alternates: { canonical: "/gallery" },
-  // Keep this placeholder out of search until gallery entries are published.
   robots: { index: false, follow: true },
 };
 
 export default function GalleryPage() {
-  return (
-    <main className="min-h-dvh flex flex-col gap-8">
-      <section className="flex min-h-0 flex-col gap-y-4">
-        <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl">Gallery</h1>
-        <p className="text-muted-foreground leading-relaxed">
-          Captured memories and experiences. More gallery entries will be added here as they are published.
-        </p>
-        <Link href="/" className="text-sm font-medium underline underline-offset-4">
-          Return to Ahir Sarkar&apos;s portfolio
-        </Link>
-      </section>
-    </main>
-  );
+  const pictured = projects.flatMap((project) => project.image ? [{ ...project, image: project.image }] : []);
+  return <main className="shell inner-page">
+    <p className="eyebrow mono">Project archive / visual notes</p>
+    <h1 className="page-title">Project gallery</h1>
+    <p className="page-summary">Visuals from selected projects. Follow the case-study links for implementation notes and public source.</p>
+    <div className="gallery-grid">{pictured.map((project) => <figure key={project.slug} className="detail-block gallery-item">
+      <Image src={project.image} alt={`${project.name} project visual`} width={1400} height={750} sizes="(max-width: 510px) 100vw, 50vw" />
+      <figcaption><h2>{project.name}</h2><p>{project.summary}</p><Link className="text-link" href={`/projects/${project.slug}`}>Read the case study <ArrowUpRight size={15} aria-hidden="true" /></Link></figcaption>
+    </figure>)}</div>
+  </main>;
 }
