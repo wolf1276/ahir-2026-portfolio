@@ -22,6 +22,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.ahirrr.in"),
+  verification: { google: "OWOq5G5G4c_UTS7-YrEzMb32ANh-v0D3_5p81VLIPSk" },
   title: {
     default: DATA.name,
     template: `%s | ${DATA.name}`,
