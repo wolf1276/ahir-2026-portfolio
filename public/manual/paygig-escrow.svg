@@ -65,9 +65,9 @@
   </g>
   <g fill="#2846aa" font-family="monospace" font-size="10">
     <text x="57" y="107">CLIENT DEPOSIT</text>
-    <text x="605" y="184" text-anchor="end">CHECKS ON-CHAIN RULES</text>
-    <text x="57" y="279">HOLDS MILESTONE FUNDS</text>
-    <text x="605" y="358" text-anchor="end">PAYS THE FREELANCER</text>
+    <text x="605" y="191" text-anchor="end">CHECKS ON-CHAIN RULES</text>
+    <text x="57" y="279">HOLDS FUNDS</text>
+    <text x="605" y="365" text-anchor="end">PAYS THE FREELANCER</text>
     <text x="54" y="469">SOLANA / ANCHOR</text>
     <text x="604" y="469" text-anchor="end">SIMPLIFIED FLOW · NOT TO SCALE</text>
   </g>
