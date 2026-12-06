@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: { absolute: "Ahir Sarkar | Backend & Blockchain Developer" },
   description: DATA.description,
   alternates: { canonical: DATA.url },
-  openGraph: { title: "Ahir Sarkar | Backend & Blockchain Developer", description: DATA.description, url: DATA.url, type: "profile" },
+  openGraph: { title: "Ahir Sarkar | Backend & Blockchain Developer", description: DATA.description, url: DATA.url, siteName: DATA.name, type: "profile" },
   twitter: { card: "summary_large_image" },
 };
 
@@ -23,9 +23,15 @@ export default function Page() {
   return (
     <main className="goal-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org", "@type": "ProfilePage", url: DATA.url,
-        mainEntity: { "@type": "Person", name: DATA.name, url: DATA.url, description: DATA.description,
-          sameAs: Object.values(DATA.contact.social).filter(profile => profile.navbar).map(profile => profile.url) },
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "WebSite", "@id": `${DATA.url}#website`, url: DATA.url, name: DATA.name },
+          { "@type": "ProfilePage", "@id": `${DATA.url}#profile`, url: DATA.url,
+            isPartOf: { "@id": `${DATA.url}#website` }, mainEntity: { "@id": `${DATA.url}#person` } },
+          { "@type": "Person", "@id": `${DATA.url}#person`, name: DATA.name, url: DATA.url,
+            jobTitle: "Backend & Blockchain Developer", description: DATA.description,
+            sameAs: Object.values(DATA.contact.social).filter(profile => profile.navbar).map(profile => profile.url) },
+        ],
       }).replace(/</g, "\\u003c") }} />
       <a className="goal-skip-link" href="#projects">Skip to projects</a>
       <header className="goal-header" id="hero">
