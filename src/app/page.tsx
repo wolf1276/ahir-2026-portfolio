@@ -1,10 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import BlurFade from "@/components/magicui/blur-fade";
-import BlurFadeText from "@/components/magicui/blur-fade-text";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import Image from "next/image";
 import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
 import GallerySection from "@/components/section/gallery-section";
@@ -91,188 +89,162 @@ const BLUR_FADE_DELAY = 0.04;
 
 export default function Page() {
   return (
-    <main className="min-h-dvh flex flex-col gap-14 relative">
+    <main className="press-page press-home">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
-            <div className="gap-2 flex flex-col order-2 md:order-1">
-              <h1>
-                <BlurFadeText
-                  delay={BLUR_FADE_DELAY}
-                  className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
-                  yOffset={8}
-                  text="Ahir Sarkar"
-                />
-              </h1>
-              <BlurFadeText
-                className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text="Blockchain & Backend Developer"
-              />
-              <BlurFadeText
-                className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text="I build payment protocols, data tools, and backend systems. I care about how software behaves when a transaction fails, a request repeats, or the inputs are wrong."
-              />
-            </div>
-            <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
-              <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
+      <header className="press-masthead" id="hero">
+        <div className="press-folio"><span>Portfolio</span><span>Developer edition</span><span>Kolkata · India</span></div>
+        <h1>{DATA.name}</h1>
+        <nav className="press-nav" aria-label="Portfolio">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#work">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+      <section id="about" aria-labelledby="press-lead-title" className="press-lead">
+        <aside className="press-identity">
+          <Image src={DATA.avatarUrl} alt={DATA.name} width={420} height={460} sizes="(max-width: 620px) 76vw, 260px" priority />
+          <p>{DATA.name}</p>
+          <Link href="/resume" className="press-button">View Resume <span aria-hidden>↗</span></Link>
+        </aside>
+        <div className="press-lead-story">
+          <h2 id="press-lead-title">Blockchain &amp; Backend Developer</h2>
+          <p className="press-byline">About <span aria-hidden>·</span> {DATA.name}</p>
+          <div className="press-columns">
+            <p>I build payment protocols, data tools, and backend systems. I care about how software behaves when a transaction fails, a request repeats, or the inputs are wrong.</p>
+            <Markdown>{DATA.summary}</Markdown>
+            <p>Start with <a href="https://github.com/wolf1276/aftertrace">Aftertrace</a> for data incident tooling or <a href="https://github.com/wolf1276/avensdex">Avensdex</a> for order matching and settlement.</p>
+          </div>
+        </div>
+      </section>
+      <div className="press-profiles">
+        <p>Public profiles</p>
+        <nav aria-label="Public profiles">
+          {Object.entries(DATA.contact.social).filter(([, profile]) => profile.navbar).map(([name, profile]) => (
+            <a key={name} href={profile.url} target="_blank" rel="noopener noreferrer">{name}</a>
+          ))}
+        </nav>
+      </div>
+      <ProjectsSection />
+      <div className="press-ledger">
+        <section id="work">
+          <div className="flex min-h-0 flex-col gap-y-6">
+            <BlurFade delay={BLUR_FADE_DELAY * 5}>
+              <h2 className="text-xl font-bold">Experience</h2>
+            </BlurFade>
+            <BlurFade delay={BLUR_FADE_DELAY * 6}>
+              <WorkSection />
             </BlurFade>
           </div>
-        </div>
-      </section>
-      <section id="about">
-        <div className="flex min-h-0 flex-col gap-y-4">
-          <BlurFade delay={BLUR_FADE_DELAY * 3}>
-            <h2 className="text-xl font-bold">About</h2>
-          </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 4}>
-            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-              <Markdown
-                components={{
-                  em: ({ node, ...props }) => (
-                    <span className="underline underline-offset-4 not-italic" {...props} />
-                  ),
-                }}
-              >
-                {DATA.summary}
-              </Markdown>
-              <p className="mt-3">
-                Start with <a href="https://github.com/wolf1276/aftertrace">Aftertrace</a>{" "}
-                for data incident tooling or <a href="https://github.com/wolf1276/avensdex">Avensdex</a>{" "}
-                for order matching and settlement.
-              </p>
-            </div>
-<BlurFade delay={BLUR_FADE_DELAY * 4.5} className="mt-4">
-  <Button asChild>
-    <Link href="/resume">View Resume</Link>
-  </Button>
-</BlurFade>
-          </BlurFade>
-        </div>
-      </section>
-      <section id="work">
-        <div className="flex min-h-0 flex-col gap-y-6">
-          <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <h2 className="text-xl font-bold">Experience</h2>
-          </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 6}>
-            <WorkSection />
-          </BlurFade>
-        </div>
-      </section>
-      <section id="education">
-        <div className="flex min-h-0 flex-col gap-y-6">
-          <BlurFade delay={BLUR_FADE_DELAY * 7}>
-            <h2 className="text-xl font-bold">Education</h2>
-          </BlurFade>
-          <div className="flex flex-col gap-8">
-            {DATA.education.map((education, index) => (
-              <BlurFade
-                key={education.school}
-                delay={BLUR_FADE_DELAY * 8 + index * 0.05}
-              >
-                <Link
-                  href={education.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-x-3 justify-between group"
+        </section>
+        <section id="education">
+          <div className="flex min-h-0 flex-col gap-y-6">
+            <BlurFade delay={BLUR_FADE_DELAY * 7}>
+              <h2 className="text-xl font-bold">Education</h2>
+            </BlurFade>
+            <div className="flex flex-col gap-8">
+              {DATA.education.map((education, index) => (
+                <BlurFade
+                  key={education.school}
+                  delay={BLUR_FADE_DELAY * 8 + index * 0.05}
                 >
-                  <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                    {education.logoUrl ? (
-                      <img
-                        src={education.logoUrl}
-                        alt={education.school}
-                        className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : (
-                      <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
-                    )}
-                    <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                      <div className="font-semibold leading-none flex items-center gap-2">
-                        {education.school}
-                        <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden />
-                      </div>
-                      <div className="font-sans text-sm text-muted-foreground">
-                        {education.degree}
-                      </div>
-                      {education.description && (
-                        <div className="font-sans text-xs text-muted-foreground/80 mt-1 leading-relaxed max-w-[500px]">
-                          {education.description}
-                        </div>
+                  <Link
+                    href={education.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-x-3 justify-between group"
+                  >
+                    <div className="flex items-center gap-x-3 flex-1 min-w-0">
+                      {education.logoUrl ? (
+                        <img
+                          src={education.logoUrl}
+                          alt={education.school}
+                          className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
                       )}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
-                    <span>
-                      {education.start} - {education.end}
-                    </span>
-                  </div>
-                </Link>
-              </BlurFade>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="skills">
-        <div className="flex min-h-0 flex-col gap-y-4">
-          <BlurFade delay={BLUR_FADE_DELAY * 9}>
-            <h2 className="text-xl font-bold">Skills</h2>
-          </BlurFade>
-          <div className="flex flex-col gap-y-6">
-            {Object.entries(DATA.skills).map(([category, skills], categoryIndex) => (
-              <div key={category} className="flex flex-col gap-y-2">
-                <BlurFade delay={BLUR_FADE_DELAY * 9.5}>
-                  <h3 className="text-sm font-semibold text-muted-foreground">{category}</h3>
-                </BlurFade>
-                <div className="flex flex-wrap gap-2">
-                  {skills.map((skill, id) => (
-                    <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                      <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
-                        {("icon" in skill && typeof skill.icon === "function") && (
-                          // @ts-ignore
-                          <skill.icon className="size-4 rounded overflow-hidden object-contain" />
+                      <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                        <div className="font-semibold leading-none flex items-center gap-2">
+                          {education.school}
+                          <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden />
+                        </div>
+                        <div className="font-sans text-sm text-muted-foreground">
+                          {education.degree}
+                        </div>
+                        {education.description && (
+                          <div className="font-sans text-xs text-muted-foreground/80 mt-1 leading-relaxed max-w-[500px]">
+                            {education.description}
+                          </div>
                         )}
-                        <span className="text-foreground text-sm font-medium">{skill.name}</span>
                       </div>
-                    </BlurFade>
-                  ))}
-                </div>
-              </div>
-            ))}
+                    </div>
+                    <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
+                      <span>
+                        {education.start} - {education.end}
+                      </span>
+                    </div>
+                  </Link>
+                </BlurFade>
+              ))}
+            </div>
           </div>
+        </section>
+        <section id="skills">
+          <div className="flex min-h-0 flex-col gap-y-4">
+            <BlurFade delay={BLUR_FADE_DELAY * 9}>
+              <h2 className="text-xl font-bold">Skills</h2>
+            </BlurFade>
+            <div className="flex flex-col gap-y-6">
+              {Object.entries(DATA.skills).map(([category, skills]) => (
+                <div key={category} className="flex flex-col gap-y-2">
+                  <BlurFade delay={BLUR_FADE_DELAY * 9.5}>
+                    <h3 className="text-sm font-semibold text-muted-foreground">{category}</h3>
+                  </BlurFade>
+                  <div className="flex flex-wrap gap-2">
+                    {skills.map((skill, id) => (
+                      <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
+                        <div className="border bg-background border-border h-8 w-fit px-3 flex items-center gap-2">
+                          {("icon" in skill && typeof skill.icon === "function") && (
+                            // @ts-ignore
+                            <skill.icon className="size-4 rounded overflow-hidden object-contain" />
+                          )}
+                          <span className="text-foreground text-sm font-medium">{skill.name}</span>
+                        </div>
+                      </BlurFade>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+      <div className="press-activity">
+        <div>
+          <BlurFade delay={BLUR_FADE_DELAY * 12}>
+            <GitHubActivitySection />
+          </BlurFade>
         </div>
-      </section>
-      <BlurFade delay={BLUR_FADE_DELAY * 11}>
-        <ProjectsSection />
-      </BlurFade>
-      <section id="github-activity">
-        <BlurFade delay={BLUR_FADE_DELAY * 12}>
-          <GitHubActivitySection />
-        </BlurFade>
-      </section>
-      <section id="leetcode-stats">
-        <BlurFade delay={BLUR_FADE_DELAY * 12.5}>
-          <LeetCodeStatsSection />
-        </BlurFade>
-      </section>
-      <section id="hackathons">
+        <div>
+          <BlurFade delay={BLUR_FADE_DELAY * 12.5}>
+            <LeetCodeStatsSection />
+          </BlurFade>
+        </div>
+      </div>
+      <div className="press-section">
         <BlurFade delay={BLUR_FADE_DELAY * 13}>
           <HackathonsSection />
         </BlurFade>
-      </section>
-      <section id="contact">
+      </div>
+      <section id="contact" className="press-section">
         <BlurFade delay={BLUR_FADE_DELAY * 16}>
           <ContactSection />
         </BlurFade>
@@ -287,7 +259,7 @@ export default function Page() {
       </section>
 
       {/* Footer Credits */}
-      <footer className="text-center text-xs text-muted-foreground/55 space-y-1 select-none mt-16 pb-8">
+      <footer className="press-footer">
         <p>
           Built and maintained by <span className="font-semibold text-muted-foreground/80">Ahir</span>
         </p>

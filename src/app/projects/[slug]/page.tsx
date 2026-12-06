@@ -56,7 +56,11 @@ export default async function ProjectPage({
   })?.href;
 
   return (
-    <main className="min-h-dvh flex flex-col gap-10">
+    <main className="press-page press-case">
+      <header className="press-case-header">
+        <Link href="/" aria-label="Ahir Sarkar, homepage">{DATA.name}</Link>
+        <Link href="/resume">View Resume</Link>
+      </header>
       <article className="flex flex-col gap-8">
         <div className="flex flex-col gap-3">
           <Link href="/#projects" className="text-sm text-muted-foreground underline underline-offset-4">
@@ -69,11 +73,11 @@ export default async function ProjectPage({
         {project.image && (
           <Image
             src={project.image}
-            alt={`Screenshot of ${project.title}`}
+            alt={`Original project visual for ${project.label}`}
             width={1397}
             height={755}
-            sizes="(max-width: 768px) 100vw, 672px"
-            className="w-full rounded-xl border object-cover"
+            sizes="(max-width: 768px) 100vw, 880px"
+            className="press-case-image w-full border object-cover"
             priority
           />
         )}
