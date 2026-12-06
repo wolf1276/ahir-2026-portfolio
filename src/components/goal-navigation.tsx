@@ -35,7 +35,6 @@ export default function GoalNavigation({ items }: { items: readonly (readonly [s
       }}>
         {items.map(([id, label]) => <a href={`#${id}`} key={id}>{label}<span aria-hidden="true">↗</span></a>)}
         <Link href="/resume">Résumé <span aria-hidden="true">↗</span></Link>
-        <Link href="/">Original portfolio <span aria-hidden="true">↗</span></Link>
       </nav>
     </details>
   );
