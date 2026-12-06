@@ -40,9 +40,9 @@ export const DATA = {
   url: "https://www.ahirrr.in/",
   location: "Kolkata, India",
   locationLink: "https://www.google.com/maps/place/Kolkata",
-  description: "Ahir Sarkar is a Web3 developer and CAD designer from Kolkata, building blockchain products, open-source projects, and engineering solutions.",
+  description: "Ahir Sarkar is a developer in Kolkata focused on blockchain protocols, backend systems, and data tooling.",
   summary:
-    "I'm Ahir, a Computer Science student at _IEM Kolkata_ with a passion for _building Web3 products_ and turning ideas into reality. My journey began with _CAD design_ and naturally evolved into _blockchain development_, where I enjoy creating real-world projects through _hackathons_ and _open-source contributions_. Beyond building, I'm a _Stellar Ambassador_, _Midnight Ambassador_, and actively _organize hackathons, workshops, and developer communities_ to help others learn, collaborate, and grow.",
+    "I'm a computer science student at _IEM Kolkata_. I started in CAD, where a design is only useful if the parts fit. I bring that same approach to software: define what each component is responsible for, then test what happens when something fails. My current focus is _Rust and TypeScript_ for backend and protocol work, especially escrow, settlement, and data validation.",
   avatarUrl: "/me.png",
   skills: {
     "Frontend": [
@@ -142,7 +142,7 @@ export const DATA = {
       start: "Present",
       end: "Present",
       description:
-        "Helping developers explore, build, and ship on the Stellar network through community initiatives, hackathons, workshops, and educational content.",
+        "Support developers building on Stellar through workshops, hackathons, and technical education.",
     },
     {
       company: "Midnight",
@@ -154,7 +154,7 @@ export const DATA = {
       start: "Present",
       end: "Present",
       description:
-        "Supporting the Midnight ecosystem by educating developers, organizing community sessions, and promoting privacy-preserving blockchain technologies.",
+        "Help developers learn about Midnight and privacy-preserving contracts through community sessions.",
     },
     {
       company: "Builder Base",
@@ -165,7 +165,7 @@ export const DATA = {
       start: "Present",
       end: "Present",
       description:
-        "Contributing to the growth of Builder Base by supporting community initiatives, collaborating with fellow builders, and helping organize developer-focused events and programs.",
+        "Help organize developer events and workshops with the Builder Base core team.",
     },
     {
       company: "Freelance",
@@ -176,7 +176,7 @@ export const DATA = {
       start: "2022",
       end: "Present",
       description:
-        "Designing functional 3D models, prototypes, and engineering-focused solutions from concept to production.",
+        "Design functional 3D models and prototypes, turning engineering requirements into buildable geometry.",
     },
   ],
   education: [
@@ -194,11 +194,13 @@ export const DATA = {
   projects: [
     {
       title: "Voyra",
+      label: "Voyra",
+      implementation: "The app combines trip planning, saved locations, map markers, and shared itinerary views. The source and public web demo are linked below.",
       href: "https://github.com/wolf1276/travel",
       dates: "Couples Travel Planner",
       active: true,
       description:
-        "Voyra is a travel planning platform designed for couples to create unforgettable journeys together. Plan trips, save meaningful places with personalized markers, build shared itineraries, and create experiences that strengthen memories and bring people closer.",
+        "A shared travel planner that brings saved places, map markers, and itineraries into one trip workspace.",
       technologies: [
         "React",
         "TypeScript",
@@ -222,16 +224,17 @@ export const DATA = {
     },
     {
       title: "Doodle",
+      label: "PayGig",
+      implementation: "PayGig, previously shown here as Doodle, separates job records, custody, and reputation into Anchor programs. The repository documents local tests and implementation status; disputes are not implemented.",
       href: "https://github.com/wolf1276/doodle-hexafalls",
-      dates: 'On-Chain Freelance Marketplace',
+      dates: 'Solana Milestone Escrow',
       active: true,
       description:
-        "A decentralized freelance marketplace that connects clients and creators through transparent, on-chain workflows. Doodle enables secure project agreements, milestone-based payments, and trustless collaboration powered by blockchain technology.",
+        "A Solana protocol prototype for milestone-based freelance payments. Program-derived vaults hold funds, and on-chain rules govern payouts. Not yet deployed.",
       technologies: [
-        "React",
-        "TypeScript",
-        "Solidity",
-        "Web3",
+        "Rust",
+        "Anchor",
+        "Solana",
       ],
       links: [
         {
@@ -245,11 +248,13 @@ export const DATA = {
     },
     {
       title: "ZEKURA",
+      label: "Zekura",
+      implementation: "A Compact contract handles order commitments, while an off-chain matcher sees order contents and proposes fills. The design documents this trust boundary in the public repository.",
       href: "https://github.com/wolf1276/ZEKURA",
       dates: "Privacy-Preserving DeFi",
       active: true,
       description:
-        "A confidential decentralized exchange built on Midnight, designed to enable privacy-first trading and secure on-chain interactions. ZEKURA combines confidential smart contracts with a modern user experience to deliver a seamless DeFi platform.",
+        "A confidential decentralized exchange built on Midnight, designed to enable privacy-first trading and secure on-chain interactions. It keeps order details off the public ledger while posting commitments and settlement state to Midnight.",
       technologies: [
         "Midnight",
         "Compact",
@@ -268,11 +273,13 @@ export const DATA = {
     },
     {
       title: "Kairos",
+      label: "Kairos",
+      implementation: "An agent proposes actions off-chain. The smart wallet and policy contracts check delegation, spend limits, and permitted assets before execution.",
       href: "https://github.com/wolf1276/kairos",
       dates: "Autonomous Capital Management",
       active: true,
       description:
-        "A policy-driven autonomous capital management platform built on Stellar. Kairos allows users to automate on-chain investment strategies through configurable policies while maintaining transparency, security, and full user control.",
+        "A Soroban smart wallet that gives trading agents revocable, limited permissions without sharing private keys. The current flow uses testnet and paper trading.",
       technologies: [
         "React",
         "TypeScript",
@@ -348,7 +355,7 @@ export const DATA = {
       location: "",
       win: "MLH × Solana Track Winner & 3rd Place Overall",
       description:
-        "Won the MLH × Solana sponsored track and secured 3rd place overall by developing an innovative Web3 solution during Hexafalls Season 2.",
+        "Won the MLH × Solana track and placed third overall at Hexafalls Season 2.",
       image: "/hexafalls.png",
       links: [],
     },

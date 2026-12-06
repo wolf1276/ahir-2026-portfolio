@@ -18,9 +18,9 @@ import QuoteSection from "@/components/section/quote-section";
 import type { Metadata } from "next";
 
 const SITE_URL = "https://www.ahirrr.in/";
-const HOME_TITLE = "Ahir Sarkar | Web3 Developer & CAD Designer";
+const HOME_TITLE = "Ahir Sarkar | Blockchain & Backend Developer";
 const HOME_DESCRIPTION =
-  "Ahir Sarkar is a Web3 developer, CAD designer, and Stellar Ambassador in Kolkata. Explore his blockchain projects, open-source work, and developer events.";
+  "Ahir Sarkar is a developer in Kolkata focused on blockchain protocols, backend systems, and data tooling. Explore his projects and public source code.";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Ahir Sarkar | Web3 Developer and CAD Designer",
+        alt: "Ahir Sarkar’s developer portfolio",
       },
     ],
   },
@@ -74,7 +74,7 @@ const homeStructuredData = {
         alternateName: "Ahir",
         url: SITE_URL,
         description: HOME_DESCRIPTION,
-        jobTitle: "Web3 Developer and CAD Designer",
+        jobTitle: "Blockchain and Backend Developer",
         image: new URL(DATA.avatarUrl, SITE_URL).href,
         sameAs: [
           "https://github.com/wolf1276",
@@ -107,18 +107,18 @@ export default function Page() {
                   delay={BLUR_FADE_DELAY}
                   className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
                   yOffset={8}
-                  text="Ahir Sarkar — Web3 Developer and CAD Designer"
+                  text="Ahir Sarkar"
                 />
               </h1>
               <BlurFadeText
                 className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
                 delay={BLUR_FADE_DELAY}
-                text="CAD Designer × Web3 Builder"
+                text="Blockchain & Backend Developer"
               />
               <BlurFadeText
                 className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
                 delay={BLUR_FADE_DELAY}
-                text="I enjoy building products that combine thoughtful design with decentralized technologies. From hackathons to open-source projects, I'm always learning, building, and occasionally yapping on X."
+                text="I build payment protocols, data tools, and backend systems. I care about how software behaves when a transaction fails, a request repeats, or the inputs are wrong."
               />
             </div>
             <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
@@ -147,9 +147,9 @@ export default function Page() {
                 {DATA.summary}
               </Markdown>
               <p className="mt-3">
-                At IEM Kolkata, I co-hosted{" "}
-                <a href="https://luma.com/crclyagg">Road to Devcon with ETH Kolkata</a>,
-                a campus event introducing students to Ethereum and Web3.
+                Start with <a href="https://github.com/wolf1276/aftertrace">Aftertrace</a>{" "}
+                for data incident tooling or <a href="https://github.com/wolf1276/avensdex">Avensdex</a>{" "}
+                for order matching and settlement.
               </p>
             </div>
 <BlurFade delay={BLUR_FADE_DELAY * 4.5} className="mt-4">
@@ -289,7 +289,7 @@ export default function Page() {
       {/* Footer Credits */}
       <footer className="text-center text-xs text-muted-foreground/55 space-y-1 select-none mt-16 pb-8">
         <p>
-          Design &amp; Modified by <span className="font-semibold text-muted-foreground/80">Ahir</span>
+          Built and maintained by <span className="font-semibold text-muted-foreground/80">Ahir</span>
         </p>
         <p>&copy; 2026. All rights reserved.</p>
       </footer>
