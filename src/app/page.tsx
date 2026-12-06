@@ -42,12 +42,12 @@ export default function Home() {
           <p className="hero-role">Blockchain &amp; backend developer</p>
           <p className="hero-intro">I build payment protocols, data tools, and the backend systems that connect them. I like work where the hard part is getting the behavior right, not just making the happy path look good.</p>
           <div className="hero-actions">
-            <Link className="button primary" href="#projects">Explore my work <ArrowRight size={17} aria-hidden="true" /></Link>
+            <a className="button primary" href="#projects">Explore my work <ArrowRight size={17} aria-hidden="true" /></a>
             <a className="button" href={person.github}><Github size={17} aria-hidden="true" /> GitHub</a>
           </div>
         </div>
         <figure className="hero-portrait">
-          <Image src="/me.png" alt="Portrait of Ahir Sarkar" fill sizes="(max-width: 720px) 280px, 340px" fetchPriority="high" />
+          <Image src="/me.png" alt="Ahir Sarkar’s illustrated avatar" fill sizes="(max-width: 720px) 280px, 340px" fetchPriority="high" />
           <figcaption className="mono"><MapPin size={15} aria-hidden="true" /> Kolkata, India</figcaption>
         </figure>
       </section>
