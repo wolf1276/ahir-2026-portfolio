@@ -1,6 +1,8 @@
 /* Newspaper layout. Scoped to the portfolio front page and case studies. */
 body:has(.press-page) {
-  background: #211f1b;
+  --press-indigo: #212842;
+  --press-vanilla: #f0e7d5;
+  background: var(--press-indigo);
 }
 body:has(.press-page) :is(.portfolio-backdrop, .portfolio-dock) {
   display: none;
@@ -14,18 +16,18 @@ body:has(.press-case, .press-subpage) .portfolio-frame {
 }
 .press-page {
   color-scheme: light;
-  --paper: #f0ece2;
-  --ink: #211e19;
-  --muted-ink: #595147;
-  --rule: #9b9181;
-  --faint-rule: #c4bbad;
+  --paper: var(--press-vanilla);
+  --ink: #242630;
+  --muted-ink: #524c48;
+  --rule: #958d85;
+  --faint-rule: #c2b8a9;
   --display: Georgia, "Times New Roman", serif;
   --edition: "Courier New", monospace;
   --background: var(--paper);
   --foreground: var(--ink);
   --muted: #e5ded1;
   --muted-foreground: var(--muted-ink);
-  --primary: var(--ink);
+  --primary: var(--press-indigo);
   --primary-foreground: var(--paper);
   --border: var(--faint-rule);
   --card: #e9e3d7;
@@ -59,6 +61,7 @@ body:has(.press-case, .press-subpage) .portfolio-frame {
 }
 .press-folio > :last-child { text-align: right; }
 .press-masthead h1 {
+  color: var(--press-indigo);
   font-size: clamp(2rem, 10.35vw, 8.15rem);
   letter-spacing: -.045em;
   font-weight: 700;
@@ -105,10 +108,14 @@ body:has(.press-case, .press-subpage) .portfolio-frame {
   height: auto;
   object-fit: cover;
   object-position: center 32%;
-  filter: grayscale(100%);
   mix-blend-mode: multiply;
   border: 1px solid var(--faint-rule);
 }
+/* Keep the portrait in color and the other front-page artwork in ink. */
+.press-home :where(img, #skills svg, #hackathons .rounded-full, #hackathons svg, .press-activity-chart) {
+  filter: grayscale(1);
+}
+.press-home .press-identity img { filter: none; }
 .press-identity p {
   margin: .65rem 0;
   font: italic 1rem / 1.25 var(--display);
@@ -124,7 +131,16 @@ body:has(.press-case, .press-subpage) .portfolio-frame {
   border: 1px solid var(--rule);
   transition: background-color .16s, color .16s;
 }
-.press-button:hover { background: var(--ink); color: var(--paper); }
+.press-button:hover { background: var(--press-indigo); color: var(--press-vanilla); }
+:is(.press-identity, .press-resume-toolbar) .press-button {
+  border-color: var(--press-indigo);
+  background: var(--press-indigo);
+  color: var(--press-vanilla);
+}
+:is(.press-identity, .press-resume-toolbar) .press-button:hover {
+  background: var(--press-vanilla);
+  color: var(--press-indigo);
+}
 .press-lead-story h2 {
   font-size: clamp(1.95rem, 5.2vw, 4.7rem);
   letter-spacing: -.052em;
@@ -196,7 +212,7 @@ body:has(.press-case, .press-subpage) .portfolio-frame {
   align-items: stretch;
   border: 1px solid var(--rule);
   padding: .75rem;
-  background: #f4f0e8;
+  background: #f6efe2;
 }
 .press-card-index {
   border-block: 1px solid var(--faint-rule);
@@ -228,10 +244,7 @@ body:has(.press-case, .press-subpage) .portfolio-frame {
   height: auto;
   aspect-ratio: 1397 / 755;
   object-fit: cover;
-  filter: saturate(.28);
-  transition: filter .18s;
 }
-.press-card-cover:is(:hover, :focus-visible) img { filter: none; }
 .press-card-copy { font: .98rem/1.43 var(--display); margin-block: .8rem .72rem; }
 .press-tech {
   list-style: none;
@@ -256,14 +269,14 @@ body:has(.press-case, .press-subpage) .portfolio-frame {
 .press-ledger > #skills { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: var(--press-rhythm); }
 .press-ledger h2, .press-section h2 { font: 700 clamp(1.7rem, 3.3vw, 2.8rem)/1.05 var(--display); letter-spacing: -.04em; }
 .press-activity {
-  --background: #211e19;
-  --foreground: #f3eee4;
-  --primary: #f3eee4;
-  --primary-foreground: #211e19;
-  --card: #28241f;
-  --muted: #353028;
-  --muted-foreground: #d3c8b5;
-  --border: #756b59;
+  --background: var(--press-indigo);
+  --foreground: var(--press-vanilla);
+  --primary: var(--press-vanilla);
+  --primary-foreground: var(--press-indigo);
+  --card: #2a324f;
+  --muted: #394260;
+  --muted-foreground: #dcd5ca;
+  --border: #7f879c;
   color: var(--foreground);
   background: var(--background);
   padding: 1.35rem;
@@ -321,7 +334,7 @@ body:has(.press-case, .press-subpage) .portfolio-frame {
   .press-card h3 { font-size: 1.85rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .press-button, .press-card-cover img { transition: none; }
+  .press-button { transition: none; }
 }
 .press-activity > div { min-width: 0; }
 .press-activity-heading {
