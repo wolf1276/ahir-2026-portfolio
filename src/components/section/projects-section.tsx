@@ -1,57 +1,40 @@
-import BlurFade from "@/components/magicui/blur-fade";
-import { ProjectCard } from "@/components/project-card";
+import Image from "next/image";
+import Link from "next/link";
 import { DATA } from "@/data/resume";
 import { slugify } from "@/lib/utils";
 
-const BLUR_FADE_DELAY = 0.04;
-
 export default function ProjectsSection() {
-    return (
-        <div id="projects">
-            <div className="flex min-h-0 flex-col gap-y-8">
-                <div className="flex flex-col gap-y-4 items-center justify-center">
-                    <div className="flex items-center w-full">
-                        <div
-                            className="flex-1 h-px bg-linear-to-r from-transparent from-5% via-border via-95% to-transparent"
-
-                        />
-                        <div className="border bg-primary z-10 rounded-xl px-4 py-1">
-                            <span className="text-background text-sm font-medium">My Projects</span>
-                        </div>
-                        <div
-                            className="flex-1 h-px bg-linear-to-l from-transparent from-5% via-border via-95% to-transparent"
-
-                        />
-                    </div>
-                    <div className="flex flex-col gap-y-3 items-center justify-center">
-                        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Projects</h2>
-                        <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
-                            Selected builds in blockchain protocols and full-stack development. Each project links to its source code.
-                        </p>
-                    </div>
+  return (
+    <section id="projects" className="press-projects" aria-labelledby="press-project-heading">
+      <p className="press-kicker">My Projects</p>
+      <h2 id="press-project-heading">Projects</h2>
+      <p className="press-project-lede">
+        Selected builds in blockchain protocols and full-stack development. Each project links to its source code.
+      </p>
+      <div className="press-cards">
+        {DATA.projects.map((project, index) => {
+          const href = `/projects/${slugify(project.title)}`;
+          return (
+            <article key={project.title} className="press-card">
+              <p className="press-card-index"><span>Project {String(index + 1).padStart(2, "0")}</span><span>{project.dates}</span></p>
+              <h3><Link href={href}>{project.label}</Link></h3>
+              <Link href={href} className="press-card-cover" aria-label={`View ${project.label} project page`}>
+                {project.image && <Image src={project.image} alt={`Original project visual for ${project.label}`} width={1397} height={755} sizes="(max-width: 620px) 88vw, (max-width: 900px) 42vw, 240px" />}
+              </Link>
+              <p className="press-card-copy">{project.description}</p>
+              <ul className="press-tech" aria-label={`${project.label} technologies`}>
+                {project.technologies.map((tech) => <li key={tech}>{tech}</li>)}
+              </ul>
+              <div className="press-card-actions">
+                <Link className="press-button" href={href}>View project <span aria-hidden>↗</span></Link>
+                <div className="press-source-links">
+                  {project.links.map((link) => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.type}</a>)}
                 </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto auto-rows-fr">
-                    {DATA.projects.map((project, id) => (
-                        <BlurFade
-                            key={project.title}
-                            delay={BLUR_FADE_DELAY * 12 + id * 0.05}
-                            className="h-full"
-                        >
-                            <ProjectCard
-                                href={`/projects/${slugify(project.title)}`}
-                                key={project.title}
-                                title={project.label}
-                                description={project.description}
-                                dates={project.dates}
-                                tags={project.technologies}
-                                image={project.image}
-                                video={project.video}
-                                links={project.links}
-                            />
-                        </BlurFade>
-                    ))}
-                </div>
-            </div>
-        </div>
-    );
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
 }
