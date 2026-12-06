@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
-export default function GitHubActivitySection() {
+export default function GitHubActivitySection({ color = "40c463" }: { color?: string } = {}) {
   return (
     <section id="github-activity" className="grid gap-3">
       <h2 className="press-activity-heading">GitHub Activity</h2>
@@ -25,7 +25,7 @@ export default function GitHubActivitySection() {
         </div>
         <div className="press-activity-chart">
           <Image
-            src="https://ghchart.rshah.org/40c463/wolf1276"
+            src={`https://ghchart.rshah.org/${/^[0-9a-f]{6}$/i.test(color) ? color : "40c463"}/wolf1276`}
             alt="wolf1276's GitHub contribution graph"
             width={900}
             height={180}

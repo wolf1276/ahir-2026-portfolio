@@ -26,7 +26,7 @@ function getAchievementBadge(win: string) {
     colors = "bg-orange-500/10 text-orange-500 border-orange-500/20 dark:bg-orange-500/20";
   }
   return (
-    <Badge className={`text-[10px] font-semibold px-2 py-0.5 border rounded-full ${colors} shadow-none`}>
+    <Badge className={`achievement-badge text-[10px] font-semibold px-2 py-0.5 border rounded-full ${colors} shadow-none`}>
       {win}
     </Badge>
   );

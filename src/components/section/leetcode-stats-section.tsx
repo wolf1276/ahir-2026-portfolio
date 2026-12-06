@@ -22,6 +22,7 @@ async function getLeetCodeCalendar() {
         }`,
         variables: { username }
       }),
+      signal: AbortSignal.timeout(8000),
       next: { revalidate: 3600 } // Cache for 1 hour
     });
 
@@ -29,10 +30,15 @@ async function getLeetCodeCalendar() {
     const raw = json?.data?.matchedUser?.userCalendar?.submissionCalendar;
     if (!raw) throw new Error("Failed to fetch LeetCode calendar");
 
-    return JSON.parse(raw) as Record<string, number>;
+    const calendar: unknown = JSON.parse(raw);
+    if (!calendar || typeof calendar !== "object" || Array.isArray(calendar)
+      || !Object.entries(calendar).every(([date, count]) => /^\d+$/.test(date) && typeof count === "number" && Number.isInteger(count) && count >= 0)) {
+      throw new Error("Invalid LeetCode calendar");
+    }
+    return calendar as Record<string, number>;
   } catch (error) {
     console.error("Error fetching leetcode calendar:", error);
-    return {};
+    return null;
   }
 }
 
@@ -62,17 +68,17 @@ function buildWeeks(calendar: Record<string, number>): Day[][] {
   return weeks;
 }
 
-function levelColor(count: number) {
-  if (count === 0) return "#EEEEEE";
-  if (count <= 2) return "#9BE9A8";
-  if (count <= 4) return "#40C463";
-  if (count <= 6) return "#30A14E";
-  return "#216E39";
+function levelColor(count: number, palette: "green" | "burgundy") {
+  const colors = palette === "burgundy"
+    ? ["#E5E1E6", "#E9B4C2", "#CE6E88", "#A91438", "#72102B"]
+    : ["#EEEEEE", "#9BE9A8", "#40C463", "#30A14E", "#216E39"];
+  const level = count === 0 ? 0 : count <= 2 ? 1 : count <= 4 ? 2 : count <= 6 ? 3 : 4;
+  return colors[level];
 }
 
-export default async function LeetCodeStatsSection() {
+export default async function LeetCodeStatsSection({ palette = "green" }: { palette?: "green" | "burgundy" } = {}) {
   const calendar = await getLeetCodeCalendar();
-  const weeks = buildWeeks(calendar);
+  const weeks = buildWeeks(calendar ?? {});
 
   const labels = weeks.flatMap((week, index) => {
     const marker = week.find((day) => day?.date.getUTCDate() === 1);
@@ -101,7 +107,9 @@ export default async function LeetCodeStatsSection() {
           </span>
         </div>
         <div className="press-activity-chart">
-          <svg
+          {calendar === null ? (
+            <p className="press-activity-unavailable">Live calendar temporarily unavailable. View ahir_codes_py on LeetCode ↗</p>
+          ) : <svg
             className="press-calendar"
             viewBox={`0 0 ${23 + weeks.length * 12} 103`}
             role="img"
@@ -123,12 +131,12 @@ export default async function LeetCodeStatsSection() {
                 width={10}
                 height={10}
                 rx={2}
-                fill={levelColor(day.count)}
+                fill={levelColor(day.count, palette)}
               >
                 <title>{`${day.date.toISOString().split("T")[0]}: ${day.count} submission${day.count === 1 ? "" : "s"}`}</title>
               </rect>
             )))}
-          </svg>
+          </svg>}
         </div>
       </Link>
     </section>

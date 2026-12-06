@@ -3,8 +3,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { DATA } from "@/data/resume";
 import { slugify } from "@/lib/utils";
+import ProjectReveal, { ProjectRevealPart } from "@/components/project-reveal";
 
-const chapters = [
+export const chapters = [
   {
     title: "Doodle",
     heading: "Milestone payments.",
@@ -13,6 +14,8 @@ const chapters = [
       ["Hold in escrow", "A program-controlled token account holds the funds."],
       ["Release the payout", "Approval or the protocol’s timeout rules allow payment."],
     ],
+    image: "/manual/paygig-art.png",
+    alt: "Isometric escrow vault with protected milestone coins and a floating approval shield",
     caption: "Milestone escrow flow",
     note: "Prototype · not deployed",
   },
@@ -24,7 +27,9 @@ const chapters = [
       ["Match off-chain", "An off-chain matcher sees the order contents and proposes fills."],
       ["Record settlement", "The public ledger records settlement state without publishing the order details."],
     ],
-    caption: "Trading interface",
+    image: "/manual/zekura-art.png",
+    alt: "Glass trading chamber with luminous private order crystals and orbiting exchange rings",
+    caption: "Private orders / public settlement",
     note: "Midnight / Compact",
   },
   {
@@ -35,7 +40,9 @@ const chapters = [
       ["Propose an action", "The agent proposes a trade off-chain."],
       ["Check the policy", "The contracts verify delegation, spend limits, and permitted assets before execution."],
     ],
-    caption: "Smart wallet interface",
+    image: "/manual/kairos-art.png",
+    alt: "Small trading robot beside a shield-protected smart wallet on a circuit platform",
+    caption: "Agent proposal / wallet policy checks",
     note: "Testnet / paper trading",
   },
   {
@@ -46,7 +53,9 @@ const chapters = [
       ["See them on a map", "Map markers keep planned stops in geographic context."],
       ["Build the itinerary", "Shared itinerary views bring those places into the trip plan."],
     ],
-    caption: "Shared trip workspace",
+    image: "/manual/voyra-art.png",
+    alt: "Miniature travel island with mountains, a lake, village houses, a destination pin, and a paper airplane",
+    caption: "Shared trip planning flow",
     note: "Web app / public demo",
   },
 ] as const;
@@ -65,10 +74,11 @@ export default function ProjectsSection() {
           const slug = slugify(project.title);
           const href = `/projects/${slug}`;
           const number = String(index + 1).padStart(2, "0");
-          const image = index === 0 ? "/manual/paygig-escrow.svg" : project.image;
           return (
             <article className="manual-feature manual-project-scene manual-chapter" id={`project-${slug}`} key={slug} style={{ zIndex: index + 1 }} aria-labelledby={`project-title-${slug}`}>
-              <div className="manual-feature-copy manual-project-reveal">
+              <ProjectReveal>
+              <ProjectRevealPart>
+              <div className="manual-feature-copy">
                 <p className="manual-label">{number} / {project.label}</p>
                 <h3 id={`project-title-${slug}`}>{chapter.heading}</h3>
                 <p className="manual-deck">{project.description}</p>
@@ -82,17 +92,15 @@ export default function ProjectsSection() {
                   {project.links.map(link => <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.type} ↗</a>)}
                 </div>
               </div>
-              <figure className={`manual-figure manual-project-reveal ${index === 0 ? "" : "manual-figure-screenshot"}`}>
-                <div className="manual-figure-head"><span>FIG. {number} / {project.label}</span><span>{index === 0 ? "Protocol schematic" : "Project visual"}</span></div>
-                {index === 0 ? (
-                  <Image src={image} alt="Four-layer diagram of funding, the escrow program, the PDA vault, and release" width={660} height={520} sizes="(max-width: 760px) 94vw, 710px" unoptimized priority />
-                ) : (
-                  <Link href={href} aria-label={`View ${project.label} project page`} className="manual-plate-media">
-                    <Image src={image} alt={`${project.label} screenshot`} width={1397} height={755} sizes="(max-width: 760px) 94vw, 710px" />
-                  </Link>
-                )}
+              </ProjectRevealPart>
+              <ProjectRevealPart>
+              <figure className="manual-figure">
+                <div className="manual-figure-head"><span>FIG. {number} / {project.label}</span><span>Concept illustration</span></div>
+                <Image src={chapter.image} alt={chapter.alt} width={1000} height={800} sizes="(max-width: 760px) 94vw, 710px" unoptimized priority={index === 0} />
                 <figcaption><span>{chapter.caption}</span><span>{chapter.note}</span></figcaption>
               </figure>
+              </ProjectRevealPart>
+              </ProjectReveal>
             </article>
           );
         })}

@@ -84,7 +84,11 @@ export default function WorkSection() {
             </div>
           </AccordionTrigger>
           <AccordionContent className="p-0 ml-11 text-xs sm:text-sm text-muted-foreground">
-            {work.description}
+            <p>{work.description}</p>
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span>{work.location}</span>
+              {"href" in work && work.href && <a href={work.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Visit {work.company} ↗</a>}
+            </div>
           </AccordionContent>
         </AccordionItem>
       ))}

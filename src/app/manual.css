@@ -267,3 +267,6 @@ body:has(.manual-home) .portfolio-frame { max-width: none; padding: 0; }
     margin-inline: auto;
   }
 }
+
+.manual-project-reveal-group { display: grid; grid-template-columns: inherit; gap: inherit; align-items: center; grid-column: 1 / -1; min-width: 0; }
+.manual-project-reveal-part { min-width: 0; }
