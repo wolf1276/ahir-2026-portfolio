@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import BlurFade from "@/components/magicui/blur-fade";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import Image from "next/image";
 import { DATA } from "@/data/resume";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
         alt: "Ahir Sarkar | Backend and Blockchain Developer",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: ["/og-image.png"],
+    images: ["/opengraph-image"],
   },
 };
 
@@ -102,10 +102,9 @@ export default function Page() {
             <a href="#contact">Get in touch <ArrowUpRight size={16} aria-hidden /></a>
           </div>
         </div>
-        <Avatar className="sky-portrait">
-          <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-          <AvatarFallback>{DATA.initials}</AvatarFallback>
-        </Avatar>
+        <div className="sky-portrait overflow-hidden">
+          <Image src={DATA.avatarUrl} alt={DATA.name} width={400} height={400} sizes="(max-width: 720px) 96px, (max-width: 1023px) 180px, 240px" preload className="h-full w-full object-cover" />
+        </div>
       </section>
       <section id="about">
         <div className="flex min-h-0 flex-col gap-y-4">
