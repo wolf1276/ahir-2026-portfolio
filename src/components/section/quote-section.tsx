@@ -87,15 +87,15 @@ export default function QuoteSection() {
     fetchQuote();
   }, []);
   return (
-    <div className="border border-border bg-card/30 rounded-xl p-8 relative overflow-hidden flex items-center min-h-[120px]">
+    <div className="border border-border bg-card/30 rounded-xl p-4 sm:p-5 relative overflow-hidden">
       {/* Large Background Quote Symbol */}
-      <Quote className="absolute left-6 size-24 text-muted-foreground/10 stroke-[1] pointer-events-none" />
+      <Quote className="absolute left-3 top-2 size-14 sm:size-20 text-muted-foreground/10 stroke-[1] pointer-events-none" />
       
-      <div className="relative z-10 w-full flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-8 pl-12 pr-2">
+      <div className="relative z-10 w-full flex flex-col lg:flex-row lg:items-baseline justify-between gap-2.5 lg:gap-4 sm:pl-4">
         <p className="text-muted-foreground text-sm sm:text-base italic font-medium leading-relaxed text-left max-w-lg">
           &ldquo;{quote?.content ?? "Loading..."}&rdquo;
         </p>
-        <span className="text-foreground text-sm sm:text-base italic font-semibold whitespace-nowrap self-end md:self-auto">
+        <span className="text-foreground text-sm sm:text-base italic font-semibold text-right lg:shrink-0 self-end lg:self-auto">
           &mdash; {quote?.author ?? "Anonymous"}
         </span>
       </div>

@@ -108,7 +108,7 @@ export default function Page() {
       </header>
       <section id="about" aria-labelledby="press-lead-title" className="press-lead">
         <aside className="press-identity">
-          <Image src={DATA.avatarUrl} alt={DATA.name} width={420} height={460} sizes="(max-width: 620px) 76vw, 260px" priority />
+          <Image src={DATA.avatarUrl} alt={DATA.name} width={420} height={460} sizes="(max-width: 619px) 188px, (max-width: 1056px) 26vw, 270px" priority />
           <p>{DATA.name}</p>
           <Link href="/resume" className="press-button">View Resume <span aria-hidden>↗</span></Link>
         </aside>
@@ -157,7 +157,7 @@ export default function Page() {
                     href={education.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-x-3 justify-between group"
+                    className="press-ledger-row group"
                   >
                     <div className="flex items-center gap-x-3 flex-1 min-w-0">
                       {education.logoUrl ? (
@@ -172,9 +172,9 @@ export default function Page() {
                         <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
                       )}
                       <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                        <div className="font-semibold leading-none flex items-center gap-2">
+                        <div className="font-semibold leading-tight flex items-center gap-2">
                           {education.school}
-                          <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden />
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden />
                         </div>
                         <div className="font-sans text-sm text-muted-foreground">
                           {education.degree}
@@ -186,7 +186,7 @@ export default function Page() {
                         )}
                       </div>
                     </div>
-                    <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
+                    <div className="press-ledger-date text-xs tabular-nums text-muted-foreground">
                       <span>
                         {education.start} - {education.end}
                       </span>
@@ -202,7 +202,7 @@ export default function Page() {
             <BlurFade delay={BLUR_FADE_DELAY * 9}>
               <h2 className="text-xl font-bold">Skills</h2>
             </BlurFade>
-            <div className="flex flex-col gap-y-6">
+            <div className="grid grid-cols-1 min-[740px]:grid-cols-2 gap-x-5 gap-y-4">
               {Object.entries(DATA.skills).map(([category, skills]) => (
                 <div key={category} className="flex flex-col gap-y-2">
                   <BlurFade delay={BLUR_FADE_DELAY * 9.5}>
@@ -211,7 +211,7 @@ export default function Page() {
                   <div className="flex flex-wrap gap-2">
                     {skills.map((skill, id) => (
                       <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                        <div className="border bg-background border-border h-8 w-fit px-3 flex items-center gap-2">
+                        <div className="border bg-background border-border min-h-8 w-fit px-2.5 py-1 flex items-center gap-1.5">
                           {("icon" in skill && typeof skill.icon === "function") && (
                             // @ts-ignore
                             <skill.icon className="size-4 rounded overflow-hidden object-contain" />

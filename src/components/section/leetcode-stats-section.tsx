@@ -74,86 +74,63 @@ export default async function LeetCodeStatsSection() {
   const calendar = await getLeetCodeCalendar();
   const weeks = buildWeeks(calendar);
 
+  const labels = weeks.flatMap((week, index) => {
+    const marker = week.find((day) => day?.date.getUTCDate() === 1);
+    return marker && index <= weeks.length - 3
+      ? [{ index, month: MONTH_LABELS[marker.date.getUTCMonth()] }]
+      : [];
+  });
+
   return (
-    <section id="leetcode-stats">
-      <div className="flex min-h-0 flex-col gap-y-6 w-full">
-        <h2 className="press-activity-heading">LeetCode Stats</h2>
-
-        {/* Clickable Heatmap Card */}
-        <Link
-          href="https://leetcode.com/u/ahir_codes_py/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group border bg-card text-card-foreground p-3 sm:p-4 flex flex-col gap-6 shadow-xs relative overflow-hidden transition-all duration-300 hover:border-foreground/30 hover:scale-[1.01] hover:shadow-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 cursor-pointer"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Code2 className="size-5 transition-transform duration-300 group-hover:scale-110" />
-              <span className="font-semibold text-sm">Submission Calendar</span>
-            </div>
-            <span className="text-xs font-semibold border border-border px-2 py-1 transition-all duration-300 group-hover:scale-105 shadow-xs inline-flex items-center gap-1.5">
-              ahir_codes_py
-              <ArrowUpRight className="size-3.5" />
-            </span>
+    <section id="leetcode-stats" className="grid gap-3">
+      <h2 className="press-activity-heading">LeetCode Stats</h2>
+      <Link
+        href="https://leetcode.com/u/ahir_codes_py/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="press-activity-card"
+      >
+        <div className="press-activity-meta">
+          <div className="press-activity-label text-sm font-semibold">
+            <Code2 className="size-5" aria-hidden />
+            <span>Submission Calendar</span>
           </div>
-
-          {/* Calendar Heatmap (GitHub-style, built from LeetCode's own submission data) */}
-          <div className="w-full overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-muted scrollbar-track-transparent">
-            <div className="min-w-[680px] w-full flex flex-col gap-1 py-2">
-              {/* Month labels */}
-              <div className="flex gap-[3px] ml-7">
-                {weeks.map((week, i) => {
-                  const firstValidDay = week.find((d) => d !== null);
-                  const isMonthStart =
-                    firstValidDay &&
-                    firstValidDay.date.getUTCDate() <= 7 &&
-                    (i === 0 || weeks[i - 1].some(
-                      (d) => d && d.date.getUTCMonth() !== firstValidDay.date.getUTCMonth()
-                    ));
-                  return (
-                    <div key={i} className="w-[11px] text-[10px] text-muted-foreground leading-none">
-                      {isMonthStart ? MONTH_LABELS[firstValidDay!.date.getUTCMonth()] : ""}
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="flex gap-[3px]">
-                {/* Weekday labels */}
-                <div className="flex flex-col gap-[3px] mr-2 text-[10px] text-muted-foreground leading-none w-6">
-                  <span className="h-[11px]" />
-                  <span className="h-[11px]">Mon</span>
-                  <span className="h-[11px]" />
-                  <span className="h-[11px]">Wed</span>
-                  <span className="h-[11px]" />
-                  <span className="h-[11px]">Fri</span>
-                  <span className="h-[11px]" />
-                </div>
-
-                {/* Weeks grid */}
-                <div className="flex gap-[3px]">
-                  {weeks.map((week, i) => (
-                    <div key={i} className="flex flex-col gap-[3px]">
-                      {week.map((day, j) =>
-                        day ? (
-                          <div
-                            key={j}
-                            className="w-[11px] h-[11px] rounded-sm"
-                            style={{ backgroundColor: levelColor(day.count) }}
-                            title={`${day.date.toISOString().split("T")[0]}: ${day.count} submission${day.count === 1 ? "" : "s"}`}
-                          />
-                        ) : (
-                          <div key={j} className="w-[11px] h-[11px]" />
-                        )
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </Link>
-      </div>
+          <span className="text-xs font-semibold border border-border px-2 py-1 inline-flex items-center gap-1.5">
+            ahir_codes_py
+            <ArrowUpRight className="size-3.5" aria-hidden />
+          </span>
+        </div>
+        <div className="press-activity-chart">
+          <svg
+            className="press-calendar"
+            viewBox={`0 0 ${23 + weeks.length * 12} 103`}
+            role="img"
+            aria-label="LeetCode submission calendar for the past year"
+          >
+            <g fill="currentColor" fontSize={12} aria-hidden>
+              {labels.map(({ index, month }) => (
+                <text key={index} x={24 + index * 12} y={12}>{month}</text>
+              ))}
+              {["Mon", "Wed", "Fri"].map((day, index) => (
+                <text key={day} x={0} y={36 + index * 24} fontSize={10}>{day}</text>
+              ))}
+            </g>
+            {weeks.flatMap((week, column) => week.map((day, row) => day && (
+              <rect
+                key={day.date.toISOString()}
+                x={24 + column * 12}
+                y={16 + row * 12}
+                width={10}
+                height={10}
+                rx={2}
+                fill={levelColor(day.count)}
+              >
+                <title>{`${day.date.toISOString().split("T")[0]}: ${day.count} submission${day.count === 1 ? "" : "s"}`}</title>
+              </rect>
+            )))}
+          </svg>
+        </div>
+      </Link>
     </section>
   );
 }
