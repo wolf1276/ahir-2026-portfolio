@@ -26,15 +26,15 @@ export async function generateMetadata({
   if (!project) return {};
 
   return {
-    title: `${project.label} Project`,
+    title: `${project.title} Project`,
     description: project.description,
     alternates: { canonical: `/projects/${slug}` },
     openGraph: {
-      title: `${project.label} Project | Ahir Sarkar`,
+      title: `${project.title} Project | Ahir Sarkar`,
       description: project.description,
       url: `https://www.ahirrr.in/projects/${slug}`,
       type: "article",
-      images: project.image ? [{ url: project.image, alt: `${project.label} project artwork` }] : undefined,
+      images: project.image ? [{ url: project.image, alt: `Screenshot of ${project.title}` }] : undefined,
     },
   };
 }
@@ -56,28 +56,24 @@ export default async function ProjectPage({
   })?.href;
 
   return (
-    <main className="press-page press-case">
-      <header className="press-case-header">
-        <Link href="/" aria-label="Ahir Sarkar, homepage">{DATA.name}</Link>
-        <Link href="/resume">View Resume</Link>
-      </header>
+    <main className="min-h-dvh flex flex-col gap-10">
       <article className="flex flex-col gap-8">
         <div className="flex flex-col gap-3">
           <Link href="/#projects" className="text-sm text-muted-foreground underline underline-offset-4">
             Back to projects
           </Link>
-          <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl">{project.label}</h1>
+          <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl">{project.title}</h1>
           <p className="text-muted-foreground">{project.dates}</p>
         </div>
 
         {project.image && (
           <Image
             src={project.image}
-            alt={`Original project visual for ${project.label}`}
+            alt={`Screenshot of ${project.title}`}
             width={1397}
             height={755}
-            sizes="(max-width: 940px) 88vw, 784px"
-            className="press-case-image w-full border object-cover"
+            sizes="(max-width: 768px) 100vw, 672px"
+            className="w-full rounded-xl border object-cover"
             priority
           />
         )}
@@ -88,9 +84,9 @@ export default async function ProjectPage({
         </section>
 
         <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-bold">Implementation notes</h2>
+          <h2 className="text-xl font-bold">My contribution</h2>
           <p className="text-muted-foreground leading-relaxed">
-            {project.implementation}
+            Built and documented this project as part of Ahir Sarkar&apos;s portfolio. The linked repository contains the project&apos;s implementation and source details.
           </p>
         </section>
 
@@ -109,11 +105,11 @@ export default async function ProjectPage({
           <h2 className="text-xl font-bold">Project links</h2>
           <div className="flex flex-wrap gap-4 text-sm">
             <a href={githubLink} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-              View {project.label} on GitHub
+              View {project.title} on GitHub
             </a>
             {liveLink && (
               <a href={liveLink} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                Open the {project.label} live demo
+                Open the {project.title} live demo
               </a>
             )}
           </div>

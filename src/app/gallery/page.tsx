@@ -11,11 +11,7 @@ export const metadata: Metadata = {
 
 export default function GalleryPage() {
   return (
-    <main className="press-page press-subpage">
-      <header className="press-case-header">
-        <Link href="/" aria-label="Ahir Sarkar, homepage">Ahir Sarkar</Link>
-        <Link href="/#projects">Projects</Link>
-      </header>
+    <main className="min-h-dvh flex flex-col gap-8">
       <section className="flex min-h-0 flex-col gap-y-4">
         <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl">Gallery</h1>
         <p className="text-muted-foreground leading-relaxed">
