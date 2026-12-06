@@ -40,25 +40,6 @@ export const metadata: Metadata = {
   },
 };
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Ahir Sarkar",
-  url: "https://www.ahirrr.in/",
-  jobTitle: "Web3 Developer and CAD Designer",
-  image: "https://www.ahirrr.in/me.png",
-  sameAs: [
-    "https://github.com/wolf1276",
-    "https://www.linkedin.com/in/ahir-sarkar/",
-    "https://x.com/ahirgrinds",
-    "https://medium.com/@ahirsarkar2022",
-  ],
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Institute of Engineering & Management, Kolkata",
-  },
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -73,10 +54,6 @@ export default function RootLayout({
           geistMono.variable
         )}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
         <ThemeProvider attribute="class" defaultTheme="light">
           <TooltipProvider delayDuration={0}>
             <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">

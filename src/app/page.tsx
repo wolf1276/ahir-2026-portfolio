@@ -17,18 +17,19 @@ import { ArrowUpRight } from "lucide-react";
 import QuoteSection from "@/components/section/quote-section";
 import type { Metadata } from "next";
 
+const SITE_URL = "https://www.ahirrr.in/";
 const HOME_TITLE = "Ahir Sarkar | Web3 Developer & CAD Designer";
 const HOME_DESCRIPTION =
   "Ahir Sarkar is a Web3 developer and CAD designer from Kolkata, building blockchain products, open-source projects, and engineering solutions.";
 
 export const metadata: Metadata = {
-  title: HOME_TITLE,
+  title: { absolute: HOME_TITLE },
   description: HOME_DESCRIPTION,
-  alternates: { canonical: "https://www.ahirrr.in/" },
+  alternates: { canonical: SITE_URL },
   openGraph: {
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    url: "https://www.ahirrr.in/",
+    url: SITE_URL,
     siteName: "Ahir Sarkar",
     type: "website",
     images: [
@@ -48,12 +49,55 @@ export const metadata: Metadata = {
   },
 };
 
+const personId = `${SITE_URL}#ahir-sarkar`;
+const homeStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}#website`,
+      url: SITE_URL,
+      name: "Ahir Sarkar",
+      alternateName: "Ahir",
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}#profile`,
+      url: SITE_URL,
+      name: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+      isPartOf: { "@id": `${SITE_URL}#website` },
+      mainEntity: {
+        "@type": "Person",
+        "@id": personId,
+        name: DATA.name,
+        alternateName: "Ahir",
+        url: SITE_URL,
+        description: HOME_DESCRIPTION,
+        jobTitle: "Web3 Developer and CAD Designer",
+        image: new URL(DATA.avatarUrl, SITE_URL).href,
+        sameAs: [
+          "https://github.com/wolf1276",
+          "https://www.linkedin.com/in/ahir-sarkar/",
+          "https://x.com/ahirgrinds",
+          "https://medium.com/@ahirsarkar2022",
+        ],
+      },
+    },
+  ],
+};
 
 const BLUR_FADE_DELAY = 0.04;
 
 export default function Page() {
   return (
     <main className="min-h-dvh flex flex-col gap-14 relative">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <section id="hero">
         <div className="mx-auto w-full max-w-2xl space-y-8">
           <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
