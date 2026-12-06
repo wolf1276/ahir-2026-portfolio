@@ -47,3 +47,14 @@ Built with next.js, [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://
 # License
 
 Licensed under the [MIT license](./LICENSE).
+
+## Project cover photography
+
+The homepage uses decorative editorial photography. Actual interface screenshots remain on the project pages.
+
+- PayGig: [Haru](https://unsplash.com/photos/abstract-black-and-white-architectural-detail-RVeh9IU8NzE)
+- Zekura: [Sebastian Schuster](https://unsplash.com/photos/black-and-white-abstract-building-facade-with-geometric-reflections-yJEatHEzI0o)
+- Kairos: [URBANISTER](https://unsplash.com/photos/tall-metal-pylon-supporting-power-lines-against-foggy-sky-hH4v_Btygg8)
+- Voyra: [Mikhail Mamaev](https://unsplash.com/photos/winding-path-leads-to-a-building-on-a-mountain-wSRLjI0m6aE)
+
+All four photographs are available under the [Unsplash License](https://unsplash.com/license).
