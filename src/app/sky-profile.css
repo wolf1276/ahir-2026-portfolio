@@ -83,7 +83,7 @@ body:has(.sky-profile) .sky-frame {
 .sky-projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .sky-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--border); }
 .sky-card:hover, .sky-card:focus-within { border-color: var(--blue); }
-.sky-project-cover { display: block; background: var(--sky); overflow: hidden; }
+.sky-project-cover { display: block; background: var(--sky); overflow: hidden; isolation: isolate; }
 .sky-profile .sky-project-cover img { width: 100%; height: 192px; object-fit: cover; object-position: top; opacity: .83; mix-blend-mode: luminosity; }
 .sky-card-body { flex: 1; display: flex; flex-direction: column; padding: 24px; gap: 12px; }
 .sky-card-heading { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
