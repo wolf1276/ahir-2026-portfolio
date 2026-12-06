@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { DATA } from "@/data/resume";
+import { getCaseStudy } from "@/data/project-case-studies";
 import { slugify } from "@/lib/utils";
 
 type Project = (typeof DATA.projects)[number];
@@ -23,19 +24,18 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
 
-  if (!project) return {};
+  const study = getCaseStudy(slug);
+  if (!project || !study) return {};
 
+  const title = `${study.name}: ${study.label}`;
+  const url = new URL(`/projects/${slug}`, DATA.url);
+  const image = { url: project.image, alt: study.imageAlt, width: study.imageWidth, height: study.imageHeight };
   return {
-    title: `${project.title} Project`,
-    description: project.description,
-    alternates: { canonical: `/projects/${slug}` },
-    openGraph: {
-      title: `${project.title} Project | Ahir Sarkar`,
-      description: project.description,
-      url: `https://www.ahirrr.in/projects/${slug}`,
-      type: "article",
-      images: project.image ? [{ url: project.image, alt: `Screenshot of ${project.title}` }] : undefined,
-    },
+    title,
+    description: study.description,
+    alternates: { canonical: url },
+    openGraph: { title: `${title} | ${DATA.name}`, description: study.description, url, type: "website", siteName: DATA.name, images: [image] },
+    twitter: { card: "summary_large_image", title, description: study.description, images: [image] },
   };
 }
 
@@ -47,7 +47,8 @@ export default async function ProjectPage({
   const { slug } = await params;
   const project = getProject(slug);
 
-  if (!project) notFound();
+  const study = getCaseStudy(slug);
+  if (!project || !study) notFound();
 
   const githubLink = project.links.find((link) => link.type.toLowerCase() === "github")?.href ?? project.href;
   const liveLink = project.links.find((link) => {
@@ -62,16 +63,16 @@ export default async function ProjectPage({
           <Link href="/#projects" className="text-sm text-muted-foreground underline underline-offset-4">
             Back to projects
           </Link>
-          <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl">{project.title}</h1>
-          <p className="text-muted-foreground">{project.dates}</p>
+          <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl">{study.name}</h1>
+          <p className="text-muted-foreground">{study.label}</p>
         </div>
 
         {project.image && (
           <Image
             src={project.image}
-            alt={`Screenshot of ${project.title}`}
-            width={1397}
-            height={755}
+            alt={study.imageAlt}
+            width={study.imageWidth}
+            height={study.imageHeight}
             sizes="(max-width: 768px) 100vw, 672px"
             className="w-full rounded-xl border object-cover"
             priority
@@ -80,20 +81,20 @@ export default async function ProjectPage({
 
         <section className="flex flex-col gap-3">
           <h2 className="text-xl font-bold">Problem solved</h2>
-          <p className="text-muted-foreground leading-relaxed">{project.description}</p>
+          <p className="text-muted-foreground leading-relaxed">{study.description}</p>
         </section>
 
         <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-bold">My contribution</h2>
+          <h2 className="text-xl font-bold">How it works</h2>
           <p className="text-muted-foreground leading-relaxed">
-            Built and documented this project as part of Ahir Sarkar&apos;s portfolio. The linked repository contains the project&apos;s implementation and source details.
+            {study.implementation}
           </p>
         </section>
 
         <section className="flex flex-col gap-3">
           <h2 className="text-xl font-bold">Technologies used</h2>
-          <ul className="flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
-            {project.technologies.map((technology) => (
+          <ul className="flex flex-wrap gap-2" aria-label={`${study.name} technologies`}>
+            {study.technologies.map((technology) => (
               <li key={technology} className="rounded-full border px-3 py-1 text-sm text-muted-foreground">
                 {technology}
               </li>
@@ -105,11 +106,11 @@ export default async function ProjectPage({
           <h2 className="text-xl font-bold">Project links</h2>
           <div className="flex flex-wrap gap-4 text-sm">
             <a href={githubLink} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-              View {project.title} on GitHub
+              View {study.name} on GitHub
             </a>
             {liveLink && (
               <a href={liveLink} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                Open the {project.title} live demo
+                Open the {study.name} live demo
               </a>
             )}
           </div>

@@ -23,12 +23,12 @@ const nextConfig = {
         destination: "/",
         permanent: true,
       },
-      {
+      ...["ahirrr.in", "ahir-2026-portfolio.vercel.app", "ahir-2026-portfolio-q673.vercel.app"].map((host) => ({
         source: "/:path*",
-        has: [{ type: "host", value: "ahirrr.in" }],
+        has: [{ type: "host", value: host }],
         destination: "https://www.ahirrr.in/:path*",
         permanent: true,
-      },
+      })),
     ];
   },
   async headers() {
