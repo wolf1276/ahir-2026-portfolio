@@ -112,7 +112,7 @@ body:has(.press-case, .press-subpage) .portfolio-frame {
   border: 1px solid var(--faint-rule);
 }
 /* Keep the portrait in color and the other front-page artwork in ink. */
-.press-home :is(img, #skills svg, #hackathons .rounded-full, #hackathons svg, .press-activity-chart) {
+.press-home :where(img, #skills svg, #hackathons .rounded-full, #hackathons svg, .press-activity-chart) {
   filter: grayscale(1);
 }
 .press-home .press-identity img { filter: none; }
