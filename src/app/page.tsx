@@ -4,6 +4,7 @@ import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DATA } from "@/data/resume";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
@@ -91,49 +92,42 @@ const BLUR_FADE_DELAY = 0.04;
 
 export default function Page() {
   return (
-    <main className="min-h-dvh flex flex-col gap-14 relative">
+    <main className="sky-home">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
-            <div className="gap-2 flex flex-col order-2 md:order-1">
-              <h1>
-                <BlurFadeText
-                  delay={BLUR_FADE_DELAY}
-                  className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
-                  yOffset={8}
-                  text="Ahir Sarkar"
-                />
-              </h1>
-              <BlurFadeText
-                className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text="Blockchain & Backend Developer"
-              />
-              <BlurFadeText
-                className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text="I build payment protocols, data tools, and backend systems. I care about how software behaves when a transaction fails, a request repeats, or the inputs are wrong."
-              />
-            </div>
-            <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
-              <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                <AvatarFallback>{DATA.initials}</AvatarFallback>
-              </Avatar>
-            </BlurFade>
+      <section id="hero" className="sky-hero" aria-labelledby="sky-name">
+        <Image src="/sky/observatory.webp" alt="" fill sizes="(max-width: 720px) 100vw, 1200px" fetchPriority="high" className="sky-hero-art" />
+        <div className="sky-hero-inner">
+          <p className="sky-hero-role">Blockchain &amp; Backend Developer</p>
+          <span className="sky-hero-folio" aria-hidden="true">Kolkata, India<br />Portfolio / 01</span>
+          <div className="sky-hero-bottom">
+            <h1 id="sky-name"><BlurFadeText delay={BLUR_FADE_DELAY} className="sky-name" yOffset={8} text="Ahir Sarkar" /></h1>
+            <Link className="sky-paper-button" href="/resume">View Resume <ArrowUpRight size={13} aria-hidden="true" /></Link>
           </div>
         </div>
       </section>
+      <div className="sky-intro">
+        <BlurFadeText
+          className="sky-intro-copy"
+          delay={BLUR_FADE_DELAY}
+          text="I build payment protocols, data tools, and backend systems. I care about how software behaves when a transaction fails, a request repeats, or the inputs are wrong."
+        />
+        <Image src="/sky/particle-band.webp" alt="" width={1460} height={302} sizes="(max-width: 720px) 100vw, 1200px" className="sky-particles" />
+      </div>
       <section id="about">
         <div className="flex min-h-0 flex-col gap-y-4">
           <BlurFade delay={BLUR_FADE_DELAY * 3}>
             <h2 className="text-xl font-bold">About</h2>
+          </BlurFade>
+          <BlurFade delay={BLUR_FADE_DELAY * 3.6} className="sky-avatar-plate">
+            <Avatar className="sky-avatar">
+              <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
+              <AvatarFallback>{DATA.initials}</AvatarFallback>
+            </Avatar>
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 4}>
             <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
@@ -254,7 +248,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <BlurFade delay={BLUR_FADE_DELAY * 11}>
+      <BlurFade className="sky-projects" delay={BLUR_FADE_DELAY * 11}>
         <ProjectsSection />
       </BlurFade>
       <section id="github-activity">
@@ -277,7 +271,7 @@ export default function Page() {
           <ContactSection />
         </BlurFade>
       </section>
-      <BlurFade delay={BLUR_FADE_DELAY * 17}>
+      <BlurFade className="sky-gallery" delay={BLUR_FADE_DELAY * 17}>
         <GallerySection />
       </BlurFade>
       <section id="quote">
@@ -287,7 +281,7 @@ export default function Page() {
       </section>
 
       {/* Footer Credits */}
-      <footer className="text-center text-xs text-muted-foreground/55 space-y-1 select-none mt-16 pb-8">
+      <footer className="sky-credits text-center text-xs space-y-1 select-none">
         <p>
           Built and maintained by <span className="font-semibold text-muted-foreground/80">Ahir</span>
         </p>

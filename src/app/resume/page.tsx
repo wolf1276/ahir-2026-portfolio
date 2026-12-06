@@ -27,7 +27,7 @@ export default function ResumePage() {
   const pageWidth = Math.max(280, Math.min(containerWidth - 32, 800));
 
   return (
-    <main className="min-h-dvh bg-[#0a0a0a] flex flex-col items-center py-12 px-4">
+    <main className="sky-inner sky-resume min-h-dvh flex flex-col items-center">
       <section className="w-full max-w-4xl bg-[#151515] rounded-lg border border-gray-600 shadow-xl p-6 flex flex-col gap-6">
         <div className="relative flex items-center justify-center border-b border-gray-800 pb-4">
           <h1 className="text-2xl font-bold text-gray-100 text-center">Resume</h1>

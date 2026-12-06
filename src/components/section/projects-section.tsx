@@ -1,3 +1,4 @@
+import Image from "next/image";
 import BlurFade from "@/components/magicui/blur-fade";
 import { ProjectCard } from "@/components/project-card";
 import { DATA } from "@/data/resume";
@@ -9,7 +10,8 @@ export default function ProjectsSection() {
     return (
         <div id="projects">
             <div className="flex min-h-0 flex-col gap-y-8">
-                <div className="flex flex-col gap-y-4 items-center justify-center">
+                <div className="sky-project-intro">
+                    <div className="sky-project-lede">
                     <div className="flex items-center w-full">
                         <div
                             className="flex-1 h-px bg-linear-to-r from-transparent from-5% via-border via-95% to-transparent"
@@ -29,13 +31,15 @@ export default function ProjectsSection() {
                             Selected builds in blockchain protocols and full-stack development. Each project links to its source code.
                         </p>
                     </div>
+                    </div>
+                    <Image className="sky-feature-art" src="/sky/zekura.webp" alt="" width={744} height={560} sizes="(max-width: 720px) 100vw, 780px" />
                 </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto auto-rows-fr">
+                <div className="sky-project-grid grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto auto-rows-fr">
                     {DATA.projects.map((project, id) => (
                         <BlurFade
                             key={project.title}
                             delay={BLUR_FADE_DELAY * 12 + id * 0.05}
-                            className="h-full"
+                            className="h-full sky-project-plate"
                         >
                             <ProjectCard
                                 href={`/projects/${slugify(project.title)}`}
@@ -44,7 +48,8 @@ export default function ProjectsSection() {
                                 description={project.description}
                                 dates={project.dates}
                                 tags={project.technologies}
-                                image={project.image}
+                                image={`/sky/${slugify(project.title)}.webp`}
+                                imageAlt={`Editorial illustration for ${project.label}`}
                                 video={project.video}
                                 links={project.links}
                             />
