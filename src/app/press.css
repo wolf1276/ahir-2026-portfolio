@@ -311,9 +311,6 @@ body:has(.press-case, .press-subpage) .portfolio-frame {
 .press-case article { gap: var(--press-rhythm); }
 .press-case h2 { border-top: 1px solid var(--rule); padding-top: .65rem; }
 .press-case-image { border-color: var(--rule); }
-@media (max-width: 1039px) {
-  .press-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 739px) {
   .press-ledger, .press-activity { grid-template-columns: minmax(0, 1fr); }
   .press-ledger > #education { border-top: 1px solid var(--faint-rule); padding-top: var(--press-rhythm); }
@@ -328,10 +325,6 @@ body:has(.press-case, .press-subpage) .portfolio-frame {
   .press-identity p { margin-block: .42rem; }
   .press-columns { columns: auto; }
   .press-activity { padding: .75rem; }
-}
-@media (max-width: 519px) {
-  .press-cards { grid-template-columns: minmax(0, 1fr); }
-  .press-card h3 { font-size: 1.85rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .press-button { transition: none; }
@@ -391,3 +384,89 @@ body:has(.press-case, .press-subpage) .portfolio-frame {
 }
 .resume-preview { margin-top: var(--press-rhythm); }
 .resume-preview img { width: 100%; height: auto; display: block; border: 1px solid var(--faint-rule); }
+
+/* A numbered editorial index in place of the project tile grid. */
+.press-cards {
+  display: block;
+  counter-reset: project;
+  border-top: 2px solid var(--press-indigo);
+  margin-top: clamp(1rem, 2.6vw, 1.65rem);
+}
+.press-card {
+  display: grid;
+  grid-template-columns: clamp(3.5rem, 8vw, 6.25rem) minmax(0, 1fr) minmax(0, .95fr);
+  grid-template-rows: repeat(5, auto);
+  justify-content: stretch;
+  align-content: center;
+  align-items: start;
+  gap: .5rem clamp(.85rem, 2.5vw, 1.6rem);
+  padding: clamp(1.05rem, 2.8vw, 1.75rem) 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  counter-increment: project;
+}
+.press-card::before {
+  content: counter(project, decimal-leading-zero) / "";
+  grid-column: 1;
+  grid-row: 1 / 6;
+  color: var(--press-indigo);
+  font: 400 clamp(2.65rem, 6vw, 5.1rem)/.95 var(--display);
+  letter-spacing: -.07em;
+}
+.press-card-index {
+  grid-area: 1 / 2;
+  border: 0;
+  padding: 0;
+  justify-content: flex-start;
+  font-size: .67rem;
+  letter-spacing: .08em;
+}
+.press-card-index > :first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.press-card-index > :last-child { text-align: start; }
+.press-card h3 {
+  grid-area: 2 / 2;
+  text-align: start;
+  margin: 0;
+  font-size: clamp(1.85rem, 4.5vw, 3.2rem);
+}
+.press-card-cover {
+  grid-area: 1 / 3 / 6 / 4;
+  align-self: center;
+}
+.press-card-copy {
+  grid-area: 3 / 2;
+  margin: 0;
+}
+.press-tech {
+  grid-area: 4 / 2;
+  padding: 0;
+}
+.press-card-actions {
+  grid-area: 5 / 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .85rem;
+  margin-top: .15rem;
+}
+.press-card-actions .press-button { min-width: 9rem; }
+.press-card-actions .press-source-links { padding: 0; }
+@media (max-width: 619px) {
+  .press-card {
+    grid-template-columns: clamp(3.15rem, 12vw, 4rem) minmax(0, 1fr);
+    grid-template-rows: repeat(6, auto);
+    gap: .55rem .65rem;
+  }
+  .press-card::before { grid-area: 1 / 1 / 3 / 2; align-self: center; }
+  .press-card-cover { grid-area: 3 / 1 / 4 / -1; margin-top: .15rem; }
+  .press-card-copy { grid-area: 4 / 1 / 5 / -1; }
+  .press-tech { grid-area: 5 / 1 / 6 / -1; }
+  .press-card-actions { grid-area: 6 / 1 / 7 / -1; }
+}
