@@ -1,59 +1,37 @@
-import BlurFade from "@/components/magicui/blur-fade";
-import { ProjectCard } from "@/components/project-card";
+/* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { DATA } from "@/data/resume";
 import { slugify } from "@/lib/utils";
 
-const BLUR_FADE_DELAY = 0.04;
+const caseNotes = [
+    { key: "Doodle", title: "PayGig", subtitle: "Solana milestone escrow", note: "A prototype that holds freelance milestone payments in Anchor vaults and releases funds on approval or timeout. Not deployed.", tags: ["Rust", "Anchor", "Solana"] },
+    { key: "ZEKURA", title: "Zekura", subtitle: "Private order matching", note: "A Midnight exchange prototype. A Compact contract records commitments while orders are matched off-chain." },
+    { key: "Kairos", title: "Kairos", subtitle: "Policy-controlled smart wallet", note: "A Stellar smart wallet for trading agents with revocable permissions and spend limits. Demonstrated on testnet with paper trading." },
+    { key: "Voyra", title: "Voyra", subtitle: "Shared travel planner", note: "A trip workspace for saving places, seeing them on a map, and building a shared itinerary." },
+] as const;
 
 export default function ProjectsSection() {
-    return (
-        <div id="projects">
-            <div className="flex min-h-0 flex-col gap-y-8">
-                <div className="flex flex-col gap-y-4 items-center justify-center">
-                    <div className="flex items-center w-full">
-                        <div
-                            className="flex-1 h-px bg-linear-to-r from-transparent from-5% via-border via-95% to-transparent"
-
-                        />
-                        <div className="border bg-primary z-10 rounded-xl px-4 py-1">
-                            <span className="text-background text-sm font-medium">My Projects</span>
-                        </div>
-                        <div
-                            className="flex-1 h-px bg-linear-to-l from-transparent from-5% via-border via-95% to-transparent"
-
-                        />
-                    </div>
-                    <div className="flex flex-col gap-y-3 items-center justify-center">
-                        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Projects</h2>
-                        <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
-                            I&apos;ve worked on a variety of projects, from simple
-                            websites to complex web applications. Here are a few of my
-                            favorites.
-                        </p>
-                    </div>
-                </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto auto-rows-fr">
-                    {DATA.projects.map((project, id) => (
-                        <BlurFade
-                            key={project.title}
-                            delay={BLUR_FADE_DELAY * 12 + id * 0.05}
-                            className="h-full"
-                        >
-                            <ProjectCard
-                                href={`/projects/${slugify(project.title)}`}
-                                key={project.title}
-                                title={project.title}
-                                description={project.description}
-                                dates={project.dates}
-                                tags={project.technologies}
-                                image={project.image}
-                                video={project.video}
-                                links={project.links}
-                            />
-                        </BlurFade>
-                    ))}
-                </div>
-            </div>
-        </div>
-    );
+  return (
+    <section id="projects" aria-labelledby="projects-title">
+      <div className="sky-section-title"><h2 id="projects-title">Projects</h2><p>Selected work in backend engineering, blockchain, and full-stack development.</p></div>
+      <div className="sky-projects">
+        {caseNotes.map(entry => {
+          const project = DATA.projects.find(project => project.title === entry.key);
+          if (!project) return null;
+          const href = `/projects/${slugify(project.title)}`;
+          return (
+            <article key={entry.key} className="sky-card">
+              <Link href={href} className="sky-project-cover" aria-label={`View ${entry.title}`}><img src={project.image} alt={`${entry.title} project interface`} loading="lazy" /></Link>
+              <div className="sky-card-body">
+                <div className="sky-card-heading"><div><h3><Link href={href}>{entry.title}</Link></h3><p>{entry.subtitle}</p></div><Link href={href} aria-label={`Read about ${entry.title}`}><ArrowUpRight size={16} aria-hidden /></Link></div>
+                <p>{entry.note}</p>
+                <ul>{("tags" in entry ? entry.tags : project.technologies).map(tag => <li key={tag}>{tag}</li>)}</ul>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
 }
