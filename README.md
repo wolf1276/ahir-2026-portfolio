@@ -4,6 +4,8 @@
 
 # Ahir Sarkar Portfolio
 
+**Live site:** [Ahir Sarkar’s portfolio](https://www.ahirrr.in/)
+
 Built with next.js, [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://magicui.design/), deployed on Vercel.
 
 # Features
