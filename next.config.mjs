@@ -8,14 +8,6 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const nextConfig = {
   reactStrictMode: true,
   turbopack: { root: __dirname },
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "ghchart.rshah.org",
-      },
-    ],
-  },
   async redirects() {
     return [
       {
