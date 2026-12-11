@@ -1,7 +1,8 @@
 
 body:has(.studio-profile) { background: #0d0e10; }
 body:has(.studio-profile .studio-toggle input:checked) { background: #f1f3f6; }
-body:has(.studio-profile) .sky-original-backdrop { display: none; }
+body:has(.studio-profile) .sky-original-backdrop,
+body:has(.studio-profile) .sky-frame + .pointer-events-none.fixed { display: none; }
 body:has(.studio-profile) .sky-frame { width: min(1100px, calc(100% - 48px)); max-width: none; padding: 0; }
 .studio-profile {
   --studio-bg:#0d0e10; --studio-card:#16171b; --studio-well:#1d2025; --studio-border:#2a2d33;
@@ -110,7 +111,6 @@ body:has(.studio-profile) .sky-frame { width: min(1100px, calc(100% - 48px)); ma
   .studio-header-actions { padding-top:0; gap:12px; }
   .studio-bento,.studio-detail-grid,.studio-project-grid { grid-template-columns:minmax(0,1fr); }
   .studio-stack { grid-column:auto; grid-row:auto; }
-  .studio-bento-bottom { grid-row:2; }
   .studio-section { margin-top:32px; }
   .studio-detail-grid { gap:0; }
   .studio-avatar { width:96px; height:96px; }
