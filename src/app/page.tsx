@@ -1,15 +1,11 @@
-/* eslint-disable @next/next/no-img-element */
-import BlurFade from "@/components/magicui/blur-fade";
 import Image from "next/image";
-import { DATA } from "@/data/resume";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import Markdown from "react-markdown";
-import ProjectsSection from "@/components/section/projects-section";
-import WorkSection from "@/components/section/work-section";
-import GitHubActivitySection from "@/components/section/github-activity-section";
-import { ArrowUpRight, Mail } from "lucide-react";
 import type { Metadata } from "next";
+import { ArrowUpRight, BookOpen, Briefcase, Code2, GraduationCap, MapPin, Moon, Sun, Trophy } from "lucide-react";
+import { DATA } from "@/data/resume";
+import { slugify } from "@/lib/utils";
+import GitHubActivitySection from "@/components/section/github-activity-section";
+import "./studio-profile.css";
 
 const SITE_URL = "https://www.ahirrr.in/";
 const HOME_TITLE = "Ahir Sarkar | Backend & Blockchain Developer";
@@ -81,190 +77,130 @@ const homeStructuredData = {
   ],
 };
 
-const BLUR_FADE_DELAY = 0.04;
+
+const selected = [
+  { key: "Doodle", name: "PayGig", art: "paygig", label: "Solana milestone escrow", copy: "An Anchor protocol prototype for holding and releasing milestone payments. Not deployed." },
+  { key: "ZEKURA", name: "Zekura", art: "zekura", label: "Private order matching", copy: "A Midnight exchange prototype with on-chain commitments and off-chain matching." },
+  { key: "Kairos", name: "Kairos", art: "kairos", label: "Policy-controlled smart wallet", copy: "A Stellar smart wallet with revocable permissions and spend limits, demonstrated on testnet." },
+  { key: "Voyra", name: "Voyra", art: "voyra", label: "Shared travel planner", copy: "Save places, view them on a map, and build an itinerary together." },
+] as const;
+
+const socials = [DATA.contact.social.GitHub, DATA.contact.social.LinkedIn, DATA.contact.social.X, DATA.contact.social.email];
+const stack = [
+  { title: "Systems & backend", names: ["Rust", "TypeScript", "Node.js", "PostgreSQL", "Docker"] },
+  { title: "Web & blockchain", names: ["React", "Next.js", "Solidity", "Soroban", "Compact"] },
+  { title: "CAD & design", names: ["Fusion 360", "SOLIDWORKS", "AutoCAD"] },
+];
+const skills = Object.values(DATA.skills).flat();
+const otherSkills = Object.entries(DATA.skills).map(([category, list]) => ({
+  category, items: list.filter(skill => !stack.some(group => group.names.includes(skill.name))),
+})).filter(group => group.items.length);
 
 export default function Page() {
   return (
-    <main className="sky-profile">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c"),
-        }}
-      />
-      <section id="hero" className="sky-hero" aria-labelledby="profile-name">
-        <div className="sky-hero-copy">
-          <h1 id="profile-name">Ahir Sarkar — Backend &amp; Blockchain Developer</h1>
-          <p className="sky-role">Software developer &amp; Computer Science undergraduate</p>
-          <p className="sky-intro">I build backend tools and blockchain applications in Rust and TypeScript. My projects cover milestone escrow, privacy-preserving order matching, and policy-controlled wallets.</p>
-          <div className="sky-actions">
-            <a href="#projects">Explore my work <ArrowUpRight size={16} aria-hidden /></a>
-            <a href="#contact">Get in touch <ArrowUpRight size={16} aria-hidden /></a>
+    <main className="studio-profile" id="hero">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c") }} />
+      <a className="studio-skip" href="#projects">Skip to projects</a>
+      <header className="studio-header">
+        <div>
+          <p className="studio-kicker"><span>AS</span> / DEVELOPER PORTFOLIO</p>
+          <h1>Hi, I’m Ahir Sarkar<span>.</span></h1>
+          <p className="studio-role">Backend &amp; Blockchain Developer</p>
+        </div>
+        <div className="studio-header-actions">
+          <a className="studio-status" href="#contact"><span aria-hidden="true" /> Open to work</a>
+          <label className="studio-toggle" title="Toggle light mode">
+            <input type="checkbox" aria-label="Light mode" />
+            <Moon className="studio-moon" size={17} aria-hidden="true" />
+            <Sun className="studio-sun" size={17} aria-hidden="true" />
+          </label>
+        </div>
+      </header>
+
+      <div className="studio-bento">
+        <section className="studio-card studio-about" id="about" aria-labelledby="about-title">
+          <Image src={DATA.avatarUrl} alt="Ahir Sarkar" width={140} height={140} preload className="studio-avatar" />
+          <h2 id="about-title">About me.</h2>
+          <p>I build backend systems and blockchain applications with <strong>Rust</strong> and <strong>TypeScript</strong>. My work includes milestone escrow, private order matching, and wallets with revocable spend permissions.</p>
+          <p>I’m a Computer Science student at <strong>IEM Kolkata</strong>. I started in CAD, where a design only works if the parts fit. I bring that same mindset to software.</p>
+          <div className="studio-actions"><a className="studio-button" href={DATA.contact.social.X.url}>DM me on X <ArrowUpRight size={15} aria-hidden="true" /></a><Link className="studio-textlink" href="/resume">View résumé <ArrowUpRight size={14} aria-hidden="true" /></Link></div>
+        </section>
+
+        <section className="studio-card studio-stack" id="skills" aria-labelledby="stack-title">
+          <h2 id="stack-title" className="studio-label"><Code2 size={17} aria-hidden="true" /> Skills &amp; stack</h2>
+          {stack.map(group => <div className="studio-skillgroup" key={group.title}>
+            <h3>{group.title}</h3>
+            <ul className="studio-chips">{group.names.map(name => {
+              const skill = skills.find(item => item.name === name);
+              return <li key={name}>{skill && <skill.icon className="studio-skill-icon" />} {name}</li>;
+            })}</ul>
+          </div>)}
+          <details className="studio-more">
+            <summary>More tools &amp; languages</summary>
+            {otherSkills.map(group => <div className="studio-skillgroup" key={group.category}><h3>{group.category}</h3><ul className="studio-chips">{group.items.map(skill => <li key={skill.name}><skill.icon className="studio-skill-icon" /> {skill.name}</li>)}</ul></div>)}
+          </details>
+        </section>
+
+        <div className="studio-bento-bottom">
+          <div className="studio-card studio-location">
+            <div className="studio-map" aria-hidden="true"><MapPin size={21} /></div>
+            <div><span className="studio-label">Based in</span><a href={DATA.locationLink}>{DATA.location} <ArrowUpRight size={14} aria-hidden="true" /></a><small>Asia/Kolkata · UTC+05:30</small></div>
           </div>
+          <nav className="studio-card studio-social" aria-label="Find Ahir online">
+            {socials.map(profile => <a key={profile.url} href={profile.url}><profile.icon className="studio-social-icon" />{profile === DATA.contact.social.email ? "Email" : profile.name}</a>)}
+          </nav>
         </div>
-        <div className="sky-portrait overflow-hidden">
-          <Image src={DATA.avatarUrl} alt={DATA.name} width={400} height={400} sizes="(max-width: 720px) 96px, (max-width: 1023px) 180px, 240px" preload className="h-full w-full object-cover" />
-        </div>
-      </section>
-      <section id="about">
-        <div className="flex min-h-0 flex-col gap-y-4">
-          <BlurFade delay={BLUR_FADE_DELAY * 3}>
-            <h2 className="text-xl font-bold">About</h2>
-          </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 4}>
-            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-              <Markdown
-                components={{
-                  em: ({ node, ...props }) => (
-                    <span className="underline underline-offset-4 not-italic" {...props} />
-                  ),
-                }}
-              >
-                {"I'm Ahir, a Computer Science student at _IEM Kolkata_. I started with CAD and now build backend systems and blockchain applications. I’m most interested in escrow, settlement, and developer tooling. I also support builders as a Stellar and Midnight ambassador."}
-              </Markdown>
-            </div>
-<BlurFade delay={BLUR_FADE_DELAY * 4.5} className="mt-4">
-  <Button asChild>
-    <Link href="/resume">View Resume</Link>
-  </Button>
-</BlurFade>
-          </BlurFade>
+      </div>
+
+      <section className="studio-section" id="work" aria-labelledby="work-title">
+        <h2 id="work-title"><Briefcase size={21} aria-hidden="true" /> Experience</h2>
+        <div className="studio-timeline">
+          {[...DATA.work].sort((a,b) => Number(b.company === "Freelance") - Number(a.company === "Freelance")).map(role => <article key={role.company}>
+            <Image src={role.logoUrl} alt="" width={36} height={36} />
+            <div><h3>{role.title}</h3><p className="studio-org">{role.company}</p><p>{role.description}</p></div>
+            <small>{role.start === role.end ? role.end : role.start + " – " + role.end}</small>
+          </article>)}
         </div>
       </section>
-      <section id="work">
-        <div className="flex min-h-0 flex-col gap-y-6">
-          <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <h2 className="text-xl font-bold">Experience</h2>
-          </BlurFade>
-          <BlurFade delay={BLUR_FADE_DELAY * 6}>
-            <WorkSection />
-          </BlurFade>
-        </div>
-      </section>
-      <section id="education">
-        <div className="flex min-h-0 flex-col gap-y-6">
-          <BlurFade delay={BLUR_FADE_DELAY * 7}>
-            <h2 className="text-xl font-bold">Education</h2>
-          </BlurFade>
-          <div className="flex flex-col gap-8">
-            {DATA.education.map((education, index) => (
-              <BlurFade
-                key={education.school}
-                delay={BLUR_FADE_DELAY * 8 + index * 0.05}
-              >
-                <Link
-                  href={education.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-x-3 justify-between group"
-                >
-                  <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                    {education.logoUrl ? (
-                      <img
-                        src={education.logoUrl}
-                        alt={education.school}
-                        className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border overflow-hidden object-contain flex-none"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : (
-                      <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
-                    )}
-                    <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                      <div className="font-semibold leading-none flex items-center gap-2">
-                        {education.school}
-                        <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" aria-hidden />
-                      </div>
-                      <div className="font-sans text-sm text-muted-foreground">
-                        {education.degree}
-                      </div>
-                      {education.description && (
-                        <div className="font-sans text-xs text-muted-foreground/80 mt-1 leading-relaxed max-w-[500px]">
-                          {education.description}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
-                    <span>
-                      {education.start} - {education.end}
-                    </span>
-                  </div>
-                </Link>
-              </BlurFade>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="skills">
-        <div className="flex min-h-0 flex-col gap-y-4">
-          <BlurFade delay={BLUR_FADE_DELAY * 9}>
-            <h2 className="text-xl font-bold">Skills</h2>
-          </BlurFade>
-          <div className="flex flex-col gap-y-6">
-            {Object.entries(DATA.skills).map(([category, skills]) => (
-              <div key={category} className="flex flex-col gap-y-2">
-                <BlurFade delay={BLUR_FADE_DELAY * 9.5}>
-                  <h3 className="text-sm font-semibold text-muted-foreground">{category}</h3>
-                </BlurFade>
-                <div className="flex flex-wrap gap-2">
-                  {skills.map((skill, id) => (
-                    <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                      <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
-                        {("icon" in skill && typeof skill.icon === "function") && (
-                          // @ts-ignore
-                          <skill.icon className="size-4 rounded overflow-hidden object-contain" />
-                        )}
-                        <span className="text-foreground text-sm font-medium">{skill.name}</span>
-                      </div>
-                    </BlurFade>
-                  ))}
-                </div>
+
+      <section className="studio-section" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title"><BookOpen size={21} aria-hidden="true" /> Featured projects</h2>
+        <p className="studio-section-note">Selected work in backend, blockchain, and full-stack development.</p>
+        <div className="studio-project-grid">
+          {selected.map(entry => {
+            const project = DATA.projects.find(item => item.title === entry.key);
+            if (!project) return null;
+            const path = "/projects/" + slugify(project.title);
+            const live = project.links.find(link => link.type === "Website");
+            return <article className="studio-card studio-project" key={entry.key}>
+              <div className="studio-project-head"><h3><Link href={path}>{entry.name}</Link></h3>
+                <div><a href={project.href} aria-label={entry.name + " on GitHub"}><DATA.contact.social.GitHub.icon className="studio-social-icon" /></a><Link href={path} aria-label={entry.name + " project details"}><ArrowUpRight size={18} aria-hidden="true" /></Link></div>
               </div>
-            ))}
-          </div>
+              <p className="studio-project-label">{entry.label}</p><p>{entry.copy}</p>
+              <Link href={path} className="studio-project-art" aria-label={"Read the " + entry.name + " case study"}><Image src={"/project-covers/" + entry.art + ".webp"} alt="" fill sizes="(max-width: 680px) 92vw, 510px" /></Link>
+              <ul className="studio-chips">{project.technologies.map(tech => <li key={tech}>{tech}</li>)}</ul>
+              {live && <a className="studio-demo" href={live.href}>Live demo <ArrowUpRight size={14} aria-hidden="true" /></a>}
+            </article>;
+          })}
         </div>
       </section>
-      <BlurFade delay={BLUR_FADE_DELAY * 11}>
-        <ProjectsSection />
-      </BlurFade>
-      <GitHubActivitySection />
-      <section id="leadership" className="sky-list">
-        <h2>Leadership &amp; Extracurricular</h2>
-        {DATA.work.filter(role => role.company !== "Freelance").map(role => (
-          <div className="sky-list-entry" key={role.company}>
-            <div><h3>{role.title}</h3><span>{role.end}</span></div>
-            <p>{role.company}</p>
-            <p>{{
-              "Stellar Development Foundation": "Run technical sessions and help developers get started on Stellar.",
-              "Midnight": "Help developers build privacy-preserving applications through community sessions.",
-              "Builder Base": "Organize events and workshops with the core team.",
-            }[role.company]}</p>
-          </div>
-        ))}
-      </section>
-      <section id="hackathons" className="sky-list">
-        <h2>Hackathons &amp; Awards</h2>
-        {[...DATA.hackathons].reverse().slice(0, 3).map(award => (
-          <div className="sky-list-entry" key={award.title}>
-            <div><h3>{award.title}</h3><span>{award.dates}</span></div>
-            <p>{award.win}</p>
-          </div>
-        ))}
-      </section>
-      <footer id="contact" className="sky-contact" aria-labelledby="contact-title">
-        <div className="sky-contact-top">
-          <div><p>Have something in mind?</p><h2 id="contact-title">Let&apos;s<br />connect.</h2></div>
-          <p className="sky-contact-description">Open to backend, systems, and blockchain engineering opportunities.</p>
-        </div>
-        <div className="sky-contact-bottom">
-          <div className="sky-contact-links">
-            <a href={`mailto:${DATA.contact.email}`}><Mail size={16} aria-hidden />{DATA.contact.email}</a>
-            <div>{Object.values(DATA.contact.social).filter(profile => profile.navbar).map(profile => <a key={profile.url} href={profile.url}>{profile.name}</a>)}<Link href="/gallery">Gallery</Link><Link href="/resume">Résumé</Link></div>
-          </div>
-          <p className="sky-contact-location">Based in<br />{DATA.location}</p>
-        </div>
-        <div className="sky-skyline" aria-hidden="true" />
+
+      <div className="studio-detail-grid">
+        <section className="studio-section" id="education" aria-labelledby="edu-title">
+          <h2 id="edu-title"><GraduationCap size={22} aria-hidden="true" /> Education</h2>
+          {DATA.education.map(item => <article className="studio-card studio-compact" key={item.school}><h3><a href={item.href}>{item.school} <ArrowUpRight size={14} aria-hidden="true" /></a></h3><p>{item.degree}</p><small>{item.start} – {item.end}</small><p>{item.description}</p></article>)}
+        </section>
+        <section className="studio-section" id="hackathons" aria-labelledby="awards-title">
+          <h2 id="awards-title"><Trophy size={20} aria-hidden="true" /> Hackathons &amp; awards</h2>
+          <div className="studio-card studio-compact studio-awards">{[...DATA.hackathons].reverse().slice(0,3).map(item => <article key={item.title}><h3>{item.title}</h3><small>{item.dates}</small><p>{item.win}</p></article>)}</div>
+        </section>
+      </div>
+
+      <div id="activity" className="studio-section studio-card studio-activity"><GitHubActivitySection /></div>
+
+      <footer className="studio-section studio-footer" id="contact">
+        <div className="studio-card studio-contact"><div><p className="studio-label">Contact</p><h2>Let’s build something.</h2><p>Open to backend, systems, and blockchain engineering opportunities.</p></div><a className="studio-button" href={DATA.contact.social.email.url}>Email me <ArrowUpRight size={15} aria-hidden="true" /></a></div>
+        <div className="studio-footline"><small>© {new Date().getUTCFullYear()} Ahir Sarkar</small><nav aria-label="Footer navigation"><a href="#hero">Back to top ↑</a><Link href="/resume">Résumé</Link><Link href="/gallery">Gallery</Link>{Object.values(DATA.contact.social).filter(profile => profile.navbar).map(profile => <a key={profile.url} href={profile.url}>{profile.name}</a>)}</nav></div>
       </footer>
     </main>
   );
