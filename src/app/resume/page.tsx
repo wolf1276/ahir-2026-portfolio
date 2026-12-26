@@ -49,9 +49,9 @@ export default function ResumePage() {
             renderMode="canvas"
             className="shadow-lg rounded-md overflow-hidden"
           >
-            <Page
-              pageNumber={1}
-              width={pageWidth}
+            <Page 
+              pageNumber={1} 
+              width={pageWidth} 
               renderTextLayer={false}
               renderAnnotationLayer={false}
             />

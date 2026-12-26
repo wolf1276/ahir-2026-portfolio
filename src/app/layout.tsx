@@ -4,28 +4,24 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import "./sky-profile.css";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 
-const geist = localFont({
-  src: "./fonts/geist.woff2",
+const geist = Geist({
+  subsets: ["latin"],
   variable: "--font-sans",
-  weight: "400 700",
-  display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = localFont({
-  src: "./fonts/geist-mono.woff2",
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-mono",
-  weight: "300 700",
-  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.ahirrr.in"),
-  verification: { google: "OWOq5G5G4c_UTS7-YrEzMb32ANh-v0D3_5p81VLIPSk" },
   title: {
     default: DATA.name,
     template: `%s | ${DATA.name}`,
@@ -44,6 +40,25 @@ export const metadata: Metadata = {
   },
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Ahir Sarkar",
+  url: "https://www.ahirrr.in/",
+  jobTitle: "Web3 Developer and CAD Designer",
+  image: "https://www.ahirrr.in/me.png",
+  sameAs: [
+    "https://github.com/wolf1276",
+    "https://www.linkedin.com/in/ahir-sarkar/",
+    "https://x.com/ahirgrinds",
+    "https://medium.com/@ahirsarkar2022",
+  ],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Institute of Engineering & Management, Kolkata",
+  },
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -58,9 +73,13 @@ export default function RootLayout({
           geistMono.variable
         )}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <ThemeProvider attribute="class" defaultTheme="light">
           <TooltipProvider delayDuration={0}>
-            <div className="sky-original-backdrop absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
+            <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
               <FlickeringGrid
                 className="h-full w-full"
                 squareSize={2}
@@ -71,7 +90,7 @@ export default function RootLayout({
                 }}
               />
             </div>
-            <div className="sky-frame relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
+            <div className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
               {children}
             </div>
             <Navbar />
