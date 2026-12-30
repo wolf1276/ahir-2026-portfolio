@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import Intro from "@/components/section/intro";
 import { DATA } from "@/data/resume";
 import { Mail } from "lucide-react";
 
@@ -17,21 +18,7 @@ export default function HeroSection() {
 
   return (
     <>
-    {/* Opening screen: name fills, roles pop in, then it lifts away. CSS only. */}
-    <div aria-hidden className="intro">
-      <i className="intro-line top-[calc(50%-5.5rem)]" />
-      <i className="intro-line top-[calc(50%+2rem)]" />
-      <p className="ink mx-auto text-6xl font-semibold tracking-tighter sm:text-9xl">
-        Ahir Sarkar
-      </p>
-      <p className="flex flex-wrap justify-center gap-x-4 font-mono text-sm text-muted-foreground">
-        {["[ Developer ]", "[ CAD Designer ]", "[ Community Manager ]"].map((role, i) => (
-          <span key={role} className="rise" style={{ animationDelay: `${0.9 + i * 0.2}s` }}>
-            {role}
-          </span>
-        ))}
-      </p>
-    </div>
+    <Intro />
     <section id="hero" className="entry relative flex flex-col gap-10 pb-6 pt-10 md:flex-row md:justify-between">
       {/* Construction guides that draw in, then fade. */}
       <div aria-hidden className="guides">
@@ -50,26 +37,26 @@ export default function HeroSection() {
             alt={DATA.name}
             width={72}
             height={72}
-            className="rise size-18 rounded-full object-cover [animation-delay:2.1s]"
+            className="rise size-18 rounded-full object-cover [animation-delay:var(--intro)]"
           />
           <h1 className="max-w-3xl text-3xl font-semibold leading-snug tracking-tight sm:text-4xl">
-            <span className="ink [animation-delay:2.25s]">Hi, I&apos;m Ahir Sarkar</span>
-            <span className="rise flex flex-wrap gap-x-2" style={{ animationDelay: "2.5s" }}>
+            <span className="ink [animation-delay:calc(var(--intro)+0.1s)]">Hi, I&apos;m Ahir Sarkar</span>
+            <span className="rise flex flex-wrap gap-x-2" style={{ animationDelay: "calc(var(--intro) + 0.2s)" }}>
               I&apos;m a
               <span className="hero-roles">
                 {["Developer", "CAD designer", "Community manager"].map((role, i) => (
-                  // 9s cycle, 3s each, starting once the opening screen has gone.
-                  <span key={role} className="role" style={{ animationDelay: `${2.6 + i * 3}s` }}>
+                  // 9s cycle, 3s each, starting as the opening screen clears.
+                  <span key={role} className="role" style={{ animationDelay: `calc(var(--intro) + ${0.3 + i * 3}s)` }}>
                     {role}
                   </span>
                 ))}
               </span>
             </span>
-            <span className="ink text-muted-foreground [animation-delay:2.75s]">
+            <span className="ink text-muted-foreground [animation-delay:calc(var(--intro)+0.35s)]">
               I combine thoughtful design with decentralized tech
             </span>
           </h1>
-          <ul className="rise flex gap-3 text-muted-foreground" style={{ animationDelay: "3.1s" }}>
+          <ul className="rise flex gap-3 text-muted-foreground" style={{ animationDelay: "calc(var(--intro) + 0.45s)" }}>
             {links.map(({ name, url, Icon }) => (
               <li key={name}>
                 <a
@@ -89,7 +76,7 @@ export default function HeroSection() {
           </ul>
       </div>
 
-      <div className="rise flex flex-col items-start gap-8 md:items-center" style={{ animationDelay: "3.4s" }}>
+      <div className="rise flex flex-col items-start gap-8 md:items-center" style={{ animationDelay: "calc(var(--intro) + 0.55s)" }}>
         {STICKERS.map((group) => (
           <div key={group.title} className="flex flex-col items-start gap-4 md:items-center">
             <p className="text-sm font-semibold">

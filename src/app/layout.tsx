@@ -76,6 +76,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
+        {/* Before paint: the intro plays once per visit. */}
+        <script dangerouslySetInnerHTML={{ __html: 'sessionStorage.getItem("intro")&&document.documentElement.classList.add("intro-seen")' }} />
         <video className="bg-video" src="/bg-topo.mp4" poster="/bg-topo-poster.webp" autoPlay loop muted playsInline aria-hidden />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <TooltipProvider delayDuration={0}>
