@@ -2,6 +2,11 @@
 import { DATA } from "@/data/resume";
 import { Mail } from "lucide-react";
 
+// The logo files sit on black stickers, so white and dark-background marks both read.
+const STICKERS = [
+  { title: "Contributor to", logos: [{ name: "HydraDB", logo: "/hydradb.jpg", style: "-rotate-6 p-1" }] },
+];
+
 export default function HeroSection() {
   const links = [
     ...Object.values(DATA.contact.social)
@@ -84,6 +89,27 @@ export default function HeroSection() {
           </ul>
       </div>
 
+      <div className="rise flex flex-col items-start gap-8 md:items-center" style={{ animationDelay: "3.4s" }}>
+        {STICKERS.map((group) => (
+          <div key={group.title} className="flex flex-col items-start gap-4 md:items-center">
+            <p className="text-sm font-semibold">
+              <span className="mark">{group.title}</span>
+            </p>
+            <ul className="flex gap-5">
+              {group.logos.map((a) => (
+                <li key={a.name} className="flex flex-col items-center gap-3">
+                  <img
+                    src={a.logo}
+                    alt=""
+                    className={`size-16 rounded-2xl border-2 border-[#f2c94c] bg-black object-contain shadow-md transition-transform hover:rotate-0 ${a.style}`}
+                  />
+                  <span className="text-xs font-medium">{a.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </section>
     </>
   );

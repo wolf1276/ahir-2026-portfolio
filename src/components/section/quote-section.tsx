@@ -3,89 +3,32 @@
 import { Quote } from "lucide-react";
 import { useEffect, useState } from "react";
 
-// Helper: simple retry wrapper for fetch
-async function retryFetch(url: string, attempts = 3, delayMs = 500): Promise<Response> {
-  for (let i = 0; i < attempts; i++) {
-    try {
-      const res = await fetch(url);
-      if (res.ok) return res;
-      // Non‑2xx response – treat as failure to retry
-      throw new Error(`Bad status ${res.status}`);
-    } catch (e) {
-      if (i === attempts - 1) throw e;
-      await new Promise((r) => setTimeout(r, delayMs));
-    }
-  }
-  // Should never reach here
-  throw new Error('Exhausted retries');
-}
+// Technology-tagged quotes only. The tag is case-sensitive.
+const API = "https://api.quotable.kurokeita.dev/api/quotes/random?tags=Technology";
 
-type QuoteData = { content: string; author: string };
-
-// Curated local quotes fallback list
-const LOCAL_QUOTES: QuoteData[] = [
-  { content: "The best way to predict the future is to create it.", author: "Peter Drucker" },
-  { content: "Simplicity is prerequisite for reliability.", author: "Edsger W. Dijkstra" },
-  { content: "Make it work, make it right, make it fast.", author: "Kent Beck" },
-  { content: "Code is like humor. When you have to explain it, it's bad.", author: "Cory House" },
-  { content: "First, solve the problem. Then, write the code.", author: "John Johnson" },
-  { content: "Experience is the name everyone gives to their mistakes.", author: "Oscar Wilde" },
-  { content: "Knowledge is power.", author: "Francis Bacon" },
+// Shown if the API is down or slow.
+const QUOTES = [
+  // Open Source Summit Europe, October 2026
+  { content: "I use AI to do the things that I'm bad at.", author: "Linus Torvalds, 2026" },
+  // Linux kernel mailing list, July 2026
+  { content: "AI is a tool, just like other tools we use. And it's clearly a useful one.", author: "Linus Torvalds, 2026" },
+  // London Tech Week, June 2025
+  { content: "This new programming language is called human.", author: "Jensen Huang, 2025" },
+  // Post on X, February 2025
+  { content: "There's a new kind of coding I call \u2018vibe coding\u2019, where you fully give in to the vibes, embrace exponentials, and forget that the code even exists.", author: "Andrej Karpathy, 2025" },
 ];
 
-async function fetchRandomQuote(): Promise<QuoteData> {
-  // 1️⃣ DummyJSON (Fast & reliable)
-  try {
-    const res = await retryFetch("https://dummyjson.com/quotes/random", 2, 300);
-    const json = await res.json();
-    if (json?.quote && json?.author) {
-      return { content: json.quote, author: json.author };
-    }
-  } catch (e) {
-    console.warn("DummyJSON quote fetch failed, fallback →", e);
-  }
-
-  // 2️⃣ ZenQuotes
-  try {
-    const res = await retryFetch("https://zenquotes.io/api/random", 2, 300);
-    const json = await res.json();
-    if (json?.[0]?.q && json?.[0]?.a) {
-      return { content: json[0].q, author: json[0].a };
-    }
-  } catch (e) {
-    console.warn("ZenQuotes failed, fallback →", e);
-  }
-
-  // 3️⃣ Quotable
-  try {
-    const res = await retryFetch("https://api.quotable.io/random", 1, 300);
-    const json = await res.json();
-    if (json?.content && json?.author) {
-      return { content: json.content, author: json.author };
-    }
-  } catch (e) {
-    console.warn("Quotable failed, fallback →", e);
-  }
-
-  // 4️⃣ Local randomized fallback
-  const randomIndex = Math.floor(Math.random() * LOCAL_QUOTES.length);
-  return LOCAL_QUOTES[randomIndex];
-}
-
 export default function QuoteSection() {
-    const [quote, setQuote] = useState<{content:string; author:string} | null>(null);
+  const [quote, setQuote] = useState<(typeof QUOTES)[number] | null>(null);
+
   useEffect(() => {
-    async function fetchQuote() {
-      try {
-        const { content, author } = await fetchRandomQuote();
-        setQuote({ content, author });
-      } catch (e) {
-        console.error("Unable to load a quote:", e);
-        setQuote({ content: "Quote could not be loaded", author: "—" });
-      }
-    }
-    fetchQuote();
+    fetch(API, { signal: AbortSignal.timeout(5000) })
+      .then((res) => res.json())
+      .then(({ quote }) => setQuote({ content: quote.content, author: quote.author.name }))
+      // Any failure, including an unexpected response shape, lands here.
+      .catch(() => setQuote(QUOTES[Math.floor(Math.random() * QUOTES.length)]));
   }, []);
+
   return (
     <div className="border border-border bg-card/30 rounded-xl p-8 relative overflow-hidden flex items-center min-h-[120px]">
       {/* Large Background Quote Symbol */}
