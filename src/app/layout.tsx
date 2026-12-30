@@ -44,7 +44,7 @@ const personJsonLd = {
   "@type": "Person",
   name: "Ahir Sarkar",
   url: "https://www.ahirrr.in/",
-  jobTitle: "Web3 Developer and CAD Designer",
+  jobTitle: "Developer, CAD Designer and Community Manager",
   image: "https://www.ahirrr.in/me.png",
   sameAs: [
     "https://github.com/wolf1276",

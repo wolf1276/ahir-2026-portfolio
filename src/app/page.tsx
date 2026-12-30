@@ -11,9 +11,9 @@ import SkillsTickerSection from "@/components/section/skills-ticker-section";
 import QuoteSection from "@/components/section/quote-section";
 import type { Metadata } from "next";
 
-const HOME_TITLE = "Ahir Sarkar | Web3 Developer & CAD Designer";
+const HOME_TITLE = "Ahir Sarkar | Developer, CAD Designer & Community Manager";
 const HOME_DESCRIPTION =
-  "Ahir Sarkar is a Web3 developer and CAD designer from Kolkata, building blockchain products, open-source projects, and engineering solutions.";
+  "Ahir Sarkar is a developer, CAD designer and community manager from Kolkata, building blockchain products, open-source projects, and engineering solutions.";
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -27,10 +27,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-card.jpg",
         width: 1200,
         height: 630,
-        alt: "Ahir Sarkar | Web3 Developer and CAD Designer",
+        alt: "Ahir Sarkar | Developer, CAD Designer and Community Manager",
       },
     ],
   },
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: ["/og-image.png"],
+    images: ["/og-card.jpg"],
   },
 };
 

@@ -40,7 +40,7 @@ export const DATA = {
   url: "https://www.ahirrr.in/",
   location: "Kolkata, India",
   locationLink: "https://www.google.com/maps/place/Kolkata",
-  description: "Ahir Sarkar is a Web3 developer and CAD designer from Kolkata, building blockchain products, open-source projects, and engineering solutions.",
+  description: "Ahir Sarkar is a developer, CAD designer and community manager from Kolkata, building blockchain products, open-source projects, and engineering solutions.",
   summary:
     "I'm Ahir, a Computer Science student at _IEM Kolkata_ with a passion for _building Web3 products_ and turning ideas into reality. My journey began with _CAD design_ and naturally evolved into _blockchain development_, where I enjoy creating real-world projects through _hackathons_ and _open-source contributions_. Beyond building, I'm a _Stellar Ambassador_, _Midnight Ambassador_, and actively _organize hackathons, workshops, and developer communities_ to help others learn, collaborate, and grow.",
   avatarUrl: "/me.png",
