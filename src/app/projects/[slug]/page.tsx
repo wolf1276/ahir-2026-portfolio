@@ -49,7 +49,7 @@ export default async function ProjectPage({
 
   if (!project) notFound();
 
-  const githubLink = project.links.find((link) => link.type.toLowerCase() === "github")?.href ?? project.href;
+  const githubLink = project.links.find((link) => link.type.toLowerCase() === "github")?.href;
   const liveLink = project.links.find((link) => {
     const type = link.type.toLowerCase();
     return type === "website" || type === "live demo" || type === "demo";
@@ -79,15 +79,8 @@ export default async function ProjectPage({
         )}
 
         <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-bold">Problem solved</h2>
+          <h2 className="text-xl font-bold">About {project.title}</h2>
           <p className="text-muted-foreground leading-relaxed">{project.description}</p>
-        </section>
-
-        <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-bold">My contribution</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            Built and documented this project as part of Ahir Sarkar&apos;s portfolio. The linked repository contains the project&apos;s implementation and source details.
-          </p>
         </section>
 
         <section className="flex flex-col gap-3">
@@ -104,12 +97,14 @@ export default async function ProjectPage({
         <section className="flex flex-col gap-3">
           <h2 className="text-xl font-bold">Project links</h2>
           <div className="flex flex-wrap gap-4 text-sm">
-            <a href={githubLink} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-              View {project.title} on GitHub
-            </a>
+            {githubLink && (
+              <a href={githubLink} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                View {project.title} on GitHub
+              </a>
+            )}
             {liveLink && (
               <a href={liveLink} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
-                Open the {project.title} live demo
+                Visit the {project.title} website
               </a>
             )}
           </div>

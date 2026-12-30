@@ -43,11 +43,36 @@ export const metadata: Metadata = {
 };
 
 
+// Site name and profile markup, as described in Google Search Central.
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: "Ahir Sarkar", url: "https://www.ahirrr.in/" },
+    {
+      "@type": "ProfilePage",
+      url: "https://www.ahirrr.in/",
+      mainEntity: {
+        "@type": "Person",
+        name: "Ahir Sarkar",
+        alternateName: ["wolf1276", "ahirgrinds"],
+        url: "https://www.ahirrr.in/",
+        image: "https://www.ahirrr.in/me.png",
+        description: HOME_DESCRIPTION,
+        jobTitle: ["Developer", "CAD Designer", "Community Manager"],
+        homeLocation: { "@type": "Place", name: "Kolkata, India" },
+        alumniOf: { "@type": "CollegeOrUniversity", name: "Institute of Engineering & Management, Kolkata" },
+        sameAs: Object.values(DATA.contact.social).filter((s) => s.url.startsWith("http")).map((s) => s.url),
+      },
+    },
+  ],
+};
+
 const BLUR_FADE_DELAY = 0.04;
 
 export default function Page() {
   return (
     <main className="min-h-dvh flex flex-col gap-14 relative">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <HeroSection />
       <ProjectsSection />
       <section id="hackathons">

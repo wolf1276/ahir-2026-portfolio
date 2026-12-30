@@ -4,6 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Gallery",
   description: "Gallery of Ahir Sarkar's work and experiences.",
+  robots: { index: false },
   alternates: { canonical: "/gallery" },
 };
 

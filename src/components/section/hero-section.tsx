@@ -40,18 +40,18 @@ export default function HeroSection() {
             className="rise size-18 rounded-full object-cover [animation-delay:var(--intro)]"
           />
           <h1 className="max-w-3xl text-3xl font-semibold leading-snug tracking-tight sm:text-4xl">
-            <span className="ink [animation-delay:calc(var(--intro)+0.1s)]">Hi, I&apos;m Ahir Sarkar</span>
+            <span className="ink [animation-delay:calc(var(--intro)+0.1s)]">Hi, I&apos;m Ahir Sarkar</span>{" "}
             <span className="rise flex flex-wrap gap-x-2" style={{ animationDelay: "calc(var(--intro) + 0.2s)" }}>
-              I&apos;m a
+              I&apos;m a{" "}
               <span className="hero-roles">
                 {["Developer", "CAD designer", "Community manager"].map((role, i) => (
                   // 9s cycle, 3s each, starting as the opening screen clears.
                   <span key={role} className="role" style={{ animationDelay: `calc(var(--intro) + ${0.3 + i * 3}s)` }}>
-                    {role}
+                    {role}{" "}
                   </span>
                 ))}
               </span>
-            </span>
+            </span>{" "}
             <span className="ink text-muted-foreground [animation-delay:calc(var(--intro)+0.35s)]">
               I combine thoughtful design with decentralized tech
             </span>

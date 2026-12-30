@@ -26,6 +26,8 @@ export const metadata: Metadata = {
     template: `%s | ${DATA.name}`,
   },
   description: DATA.description,
+  openGraph: { siteName: DATA.name, images: [{ url: "/og-card.jpg", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", images: ["/og-card.jpg"] },
   robots: {
     index: true,
     follow: true,
@@ -36,25 +38,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-};
-
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Ahir Sarkar",
-  url: "https://www.ahirrr.in/",
-  jobTitle: "Developer, CAD Designer and Community Manager",
-  image: "https://www.ahirrr.in/me.png",
-  sameAs: [
-    "https://github.com/wolf1276",
-    "https://www.linkedin.com/in/ahir-sarkar/",
-    "https://x.com/ahirgrinds",
-    "https://medium.com/@ahirsarkar2022",
-  ],
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Institute of Engineering & Management, Kolkata",
   },
 };
 
@@ -72,10 +55,6 @@ export default function RootLayout({
           geistMono.variable
         )}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
         {/* Before paint: the intro plays once per visit. */}
         <script dangerouslySetInnerHTML={{ __html: 'sessionStorage.getItem("intro")&&document.documentElement.classList.add("intro-seen")' }} />
         <video className="bg-video" src="/bg-topo.mp4" poster="/bg-topo-poster.webp" autoPlay loop muted playsInline aria-hidden />

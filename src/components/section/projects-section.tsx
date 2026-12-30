@@ -12,6 +12,14 @@ function follow(e: MouseEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--y", `${e.clientY - box.top}px`);
 }
 
+// Nothing is downloaded until a video is on screen.
+function playInView(video: HTMLVideoElement | null) {
+  if (!video) return;
+  const observer = new IntersectionObserver(([entry]) => (entry.isIntersecting ? video.play().catch(() => {}) : video.pause()));
+  observer.observe(video);
+  return () => observer.disconnect();
+}
+
 export default function ProjectsSection() {
   return (
     <section id="projects" aria-label="Projects" className="flex flex-col gap-5">
@@ -21,7 +29,7 @@ export default function ProjectsSection() {
         {DATA.projects.map((project) => (
           <li key={project.title} onMouseMove={follow} className="group relative flex flex-col gap-6 overflow-hidden rounded-2xl bg-muted p-[4.5%] pt-[5.5%]">
             <div className="aspect-video overflow-hidden rounded-2xl bg-black shadow-lg transition-transform duration-500 group-hover:scale-[1.02]">
-              <video src={project.video} poster={project.image} aria-label={`${project.title} preview`} autoPlay loop muted playsInline preload="metadata" className="h-full w-full object-cover object-top" />
+              <video ref={playInView} src={project.video} poster={project.image} aria-label={`${project.title} preview`} loop muted playsInline preload="none" className="h-full w-full object-cover object-top" />
             </div>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               {/* after: stretches the link over the whole tile */}
