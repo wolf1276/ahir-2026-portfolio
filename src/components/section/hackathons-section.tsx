@@ -1,117 +1,43 @@
-/* eslint-disable @next/next/no-img-element */
-import { Badge } from "@/components/ui/badge";
-import Link from "next/link";
 import { DATA } from "@/data/resume";
-import { Timeline, TimelineItem, TimelineConnectItem } from "@/components/timeline";
-import { Award, Bot, Code, Globe, Lightbulb, Trophy } from "lucide-react";
+import { Cormorant_Garamond } from "next/font/google";
 
-function getIcon(title: string) {
-  const t = title.toLowerCase();
-  if (t.includes("hexafalls")) return <Trophy className="size-5 text-yellow-500" />;
-  if (t.includes("yesist12")) return <Globe className="size-5 text-blue-500" />;
-  if (t.includes("robotics")) return <Bot className="size-5 text-purple-500" />;
-  if (t.includes("geeksforgeeks") || t.includes("hacks")) return <Code className="size-5 text-green-500" />;
-  if (t.includes("bootcamp") || t.includes("ide")) return <Lightbulb className="size-5 text-orange-500" />;
-  return <Award className="size-5 text-primary" />;
-}
+const serif = Cormorant_Garamond({ subsets: ["latin"], style: "italic", weight: "500" });
 
-function getAchievementBadge(win: string) {
-  const w = win.toLowerCase();
-  let colors = "bg-primary/10 text-primary border-primary/20";
-  if (w.includes("winner")) {
-    colors = "bg-yellow-500/10 text-yellow-500 border-yellow-500/20 dark:bg-yellow-500/20";
-  } else if (w.includes("finalist")) {
-    colors = "bg-blue-500/10 text-blue-500 border-blue-500/20 dark:bg-blue-500/20";
-  } else if (w.includes("3rd") || w.includes("third")) {
-    colors = "bg-orange-500/10 text-orange-500 border-orange-500/20 dark:bg-orange-500/20";
-  }
-  return (
-    <Badge className={`text-[10px] font-semibold px-2 py-0.5 border rounded-full ${colors} shadow-none`}>
-      {win}
-    </Badge>
-  );
-}
+const CORNERS = ["top-0 left-0", "top-0 left-full", "top-full left-0", "top-full left-full"];
 
 export default function HackathonsSection() {
   return (
-    <section id="hackathons" className="overflow-hidden">
-      <div className="flex min-h-0 flex-col gap-y-8 w-full">
-        <div className="flex flex-col gap-y-4 items-center justify-center">
-          <div className="flex items-center w-full">
-            <div className="flex-1 h-px bg-linear-to-r from-transparent from-5% via-border via-95% to-transparent" />
-            <div className="border bg-primary z-10 rounded-xl px-4 py-1">
-              <span className="text-background text-sm font-medium">Achievements & Competitions</span>
-            </div>
-            <div className="flex-1 h-px bg-linear-to-l from-transparent from-5% via-border via-95% to-transparent" />
-          </div>
-          <div className="flex flex-col gap-y-3 items-center justify-center">
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Achievements</h2>
-            <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
-              During my time in university, I participated in {DATA.hackathons.length}+
-              competitions and bootcamps. I love challenging myself to design engineering solutions, build innovative software, and pitch startup ideas.
-            </p>
-          </div>
-        </div>
-        <Timeline>
-          {DATA.hackathons.map((hackathon: any) => (
-            <TimelineItem key={hackathon.title + hackathon.dates} className="w-full flex items-start justify-between gap-10">
-              <TimelineConnectItem className="flex items-start justify-center">
-                {hackathon.image ? (
-                  <img
-                    src={hackathon.image}
-                    alt={hackathon.title}
-                    className="size-10 bg-card z-10 shrink-0 overflow-hidden p-1 border rounded-full shadow ring-2 ring-border object-contain flex-none"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  <div className="size-10 bg-card z-10 shrink-0 overflow-hidden p-2 border rounded-full shadow ring-2 ring-border flex items-center justify-center flex-none">
-                    {getIcon(hackathon.title)}
-                  </div>
-                )}
-              </TimelineConnectItem>
-              <div className="flex flex-1 flex-col justify-start gap-2 min-w-0">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 w-full">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {hackathon.title && (
-                      <h3 className="font-semibold leading-none">{hackathon.title}</h3>
-                    )}
-                    {hackathon.win && getAchievementBadge(hackathon.win)}
-                  </div>
-                  {hackathon.dates && (
-                    <time className="text-xs text-muted-foreground sm:text-right shrink-0">{hackathon.dates}</time>
-                  )}
-                </div>
-                {hackathon.location && (
-                  <p className="text-sm text-muted-foreground">{hackathon.location}</p>
-                )}
-                {hackathon.description && (
-                  <p className="text-sm text-muted-foreground leading-relaxed wrap-break-word">
-                    {hackathon.description}
-                  </p>
-                )}
-                {hackathon.links && hackathon.links.length > 0 && (
-                  <div className="mt-1 flex flex-row flex-wrap items-start gap-2">
-                    {(hackathon.links as readonly any[]).map((link, idx) => (
-                      <Link
-                        href={link.href}
-                        key={idx}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <Badge className="flex items-center gap-1.5 text-xs bg-primary text-primary-foreground">
-                          {link.icon}
-                          {link.title}
-                        </Badge>
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </TimelineItem>
-          ))}
-        </Timeline>
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center gap-4">
+        <h2 className={`${serif.className} text-4xl sm:text-5xl`}>Achievements</h2>
+        <span aria-hidden className="flex-1 border-b-4 border-dotted border-muted-foreground/50" />
       </div>
-    </section>
+
+      <div className="relative border border-muted-foreground/30 bg-background px-4 py-4 sm:px-7">
+        {CORNERS.map((corner) => (
+          // Two hairlines crossing on the corner of the frame.
+          <span key={corner} aria-hidden className={`absolute size-9 -translate-x-1/2 -translate-y-1/2 ${corner}`}>
+            <span className="absolute inset-x-0 top-1/2 h-px bg-muted-foreground" />
+            <span className="absolute inset-y-0 left-1/2 w-px bg-muted-foreground" />
+          </span>
+        ))}
+        <ul>
+          {/* Data is oldest first; show newest first. */}
+          {[...DATA.hackathons].reverse().map((h) => (
+            <li key={h.title} className="flex flex-wrap items-baseline gap-x-3 py-2.5">
+              <span>{h.title}</span>
+              <span className="font-mono text-sm text-muted-foreground opacity-70">
+                · {[h.location, h.dates].filter(Boolean).join(" · ")}
+              </span>
+              <span aria-hidden className="min-w-4 flex-1 border-b-2 border-dotted border-muted-foreground/30" />
+              {/* Fixed share of the row on wide screens, so the leaders stop short like the reference. */}
+              <span className="ml-auto text-right font-mono text-sm text-muted-foreground sm:min-w-[22rem]">
+                {h.win}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }

@@ -47,6 +47,8 @@ export default function GitHubActivitySection() {
                 sizes="(max-width: 680px) 680px, 900px"
                 className="w-full h-auto object-contain dark:opacity-90 dark:brightness-110"
                 loading="lazy"
+
+                unoptimized
               />
             </div>
           </div>

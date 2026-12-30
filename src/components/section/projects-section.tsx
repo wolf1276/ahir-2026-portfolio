@@ -1,59 +1,47 @@
-import BlurFade from "@/components/magicui/blur-fade";
-import { ProjectCard } from "@/components/project-card";
+"use client";
+
 import { DATA } from "@/data/resume";
 import { slugify } from "@/lib/utils";
+import Link from "next/link";
+import type { MouseEvent } from "react";
 
-const BLUR_FADE_DELAY = 0.04;
+// The name tag reads these variables to follow the cursor.
+function follow(e: MouseEvent<HTMLElement>) {
+  const box = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--x", `${e.clientX - box.left}px`);
+  e.currentTarget.style.setProperty("--y", `${e.clientY - box.top}px`);
+}
 
 export default function ProjectsSection() {
-    return (
-        <div id="projects">
-            <div className="flex min-h-0 flex-col gap-y-8">
-                <div className="flex flex-col gap-y-4 items-center justify-center">
-                    <div className="flex items-center w-full">
-                        <div
-                            className="flex-1 h-px bg-linear-to-r from-transparent from-5% via-border via-95% to-transparent"
+  return (
+    <section id="projects" aria-label="Projects" className="flex flex-col gap-5">
+      <h2 className="font-mono">[Products]</h2>
 
-                        />
-                        <div className="border bg-primary z-10 rounded-xl px-4 py-1">
-                            <span className="text-background text-sm font-medium">My Projects</span>
-                        </div>
-                        <div
-                            className="flex-1 h-px bg-linear-to-l from-transparent from-5% via-border via-95% to-transparent"
-
-                        />
-                    </div>
-                    <div className="flex flex-col gap-y-3 items-center justify-center">
-                        <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">Projects</h2>
-                        <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
-                            I&apos;ve worked on a variety of projects, from simple
-                            websites to complex web applications. Here are a few of my
-                            favorites.
-                        </p>
-                    </div>
-                </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto auto-rows-fr">
-                    {DATA.projects.map((project, id) => (
-                        <BlurFade
-                            key={project.title}
-                            delay={BLUR_FADE_DELAY * 12 + id * 0.05}
-                            className="h-full"
-                        >
-                            <ProjectCard
-                                href={`/projects/${slugify(project.title)}`}
-                                key={project.title}
-                                title={project.title}
-                                description={project.description}
-                                dates={project.dates}
-                                tags={project.technologies}
-                                image={project.image}
-                                video={project.video}
-                                links={project.links}
-                            />
-                        </BlurFade>
-                    ))}
-                </div>
+      <ul className="grid gap-5 sm:grid-cols-2">
+        {DATA.projects.map((project) => (
+          <li key={project.title} onMouseMove={follow} className="group relative flex flex-col gap-6 overflow-hidden rounded-2xl bg-muted p-[4.5%] pt-[5.5%]">
+            <div className="aspect-video overflow-hidden rounded-2xl bg-black shadow-lg transition-transform duration-500 group-hover:scale-[1.02]">
+              <video src={project.video} poster={project.image} aria-label={`${project.title} preview`} autoPlay loop muted playsInline preload="metadata" className="h-full w-full object-cover object-top" />
             </div>
-        </div>
-    );
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              {/* after: stretches the link over the whole tile */}
+              <Link href={`/projects/${slugify(project.title)}`} className="after:absolute after:inset-0">
+                {project.title}
+              </Link>
+              <div className="relative z-10 flex gap-3 font-mono text-xs text-muted-foreground">
+                {project.links.map((link) => (
+                  <a key={link.type} href={link.href} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
+                    {link.type} ↗
+                  </a>
+                ))}
+              </div>
+            </div>
+            <span aria-hidden className="pointer-events-none absolute left-[var(--x)] top-[var(--y)] z-20 hidden -translate-x-1/2 -translate-y-[130%] whitespace-nowrap rounded-full bg-blue-600 px-5 py-2 text-sm text-white opacity-0 transition-opacity group-hover:opacity-100 sm:block">
+              {project.title}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
